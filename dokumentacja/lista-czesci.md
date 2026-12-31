@@ -39,6 +39,8 @@ Niewycenione: płytka PCB z montażem, złącze 98 styków, mały zasilacz 5 V n
 
 **Gniazdo kasety, kandydat:** [Samtec PCIE-098-02-F-D-RA](https://uk.rs-online.com/web/p/edge-connectors/7677048?gb=s), kątowe, 98 styków co 1 mm. W RS kosztuje 8,47 GBP netto, a 31 grudnia 2026 było chwilowo niedostępne (wysyłka od 26 marca 2027). Wymiary trzeba porównać z rysunkiem producenta.
 
+**Noga 34" z regulacją wysokości i odchyłu:** kandydat na sprężynę gazową to [Pneumat 6/15, skok 120 mm, długość 305 mm, 100 N](https://onninen.pl/en/product/PNEUMAT-Gas-spring-6-15-100N-stroke-120mm-length-305mm-ST-120-100N-D6-262456), ok. 204 zł brutto w detalu. Ruchoma część waży ok. 11 kg, więc siłę trzeba jeszcze dobrać. Niewycenione: słupek teleskopowy, głowica z płytą VESA, sprężyna skrętna, oś M10 z podkładkami ciernymi, ślizgi, pokrętło i stalowa podstawa.
+
 **W zestawie (propozycja, jeszcze niezatwierdzona):** pasek do ściany z kołkiem i śrubą, chroni przed przewróceniem. Przechodzi przez ucho 32 x 6 mm na górze nogi, takie samo w 34", 55" i 65". Ceny jeszcze nie sprawdzono, a kołek trzeba dobrać do rodzaju ściany.
 
 ## Matryca RGB MiniLED

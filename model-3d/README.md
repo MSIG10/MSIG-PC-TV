@@ -4,7 +4,7 @@ Pliki STEP w milimetrach. Otworzysz je np. we FreeCAD.
 
 | Plik | Zawartość |
 | --- | --- |
-| [pc-tv-34.step](pc-tv-34.step) | Telewizor 34" 21:9 z nogą i kasetą 1, obok kaseta 2 i pilot |
+| [pc-tv-34.step](pc-tv-34.step) | Telewizor 34" 21:9 z nogą o regulowanej wysokości i odchyle oraz kasetą 1, obok kaseta 2 i pilot |
 | [pc-tv-55.step](pc-tv-55.step) | Telewizor 55" 16:9 z nóżkami i kasetą 1, obok kaseta 2 i pilot |
 | [pc-tv-65.step](pc-tv-65.step) | Telewizor 65" 16:9 z nóżkami i kasetą 1, obok kaseta 2 i pilot |
 | [kaseta-1.step](kaseta-1.step) | Kaseta 1, bez wentylatora |

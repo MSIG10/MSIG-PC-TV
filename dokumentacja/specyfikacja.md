@@ -45,13 +45,33 @@ Zasada projektu: wszystko ma być prosto naprawialne. Tył ma kształt odwrócon
 | --- | --- |
 | SSD kasety 1 | Kaseta (2 śruby M3), potem jej radiator (4 śruby M2,5 od spodu) |
 | Cała kaseta | 2 śruby M3, potem wysunąć w bok. Noga zostaje |
-| Zasilacz, głośnik | Noga lub uchwyt ścienny, kaseta, pokrywa |
+| Zasilacz, głośnik | Noga (w 34" po [zablokowaniu sprężyn](naprawa.md#prace-pod-pokrywą)) lub uchwyt ścienny, kaseta, pokrywa |
 | Płytka z portami | Jak wyżej i panel portów, 2 śruby M3. W 34" także stalowy uchwyt VESA |
 
 - **Śruby:** kaseta, pokrywa i panel portów mają takie same śruby M3 x 10. Pokrywa ma ich 12 w 34" i 15 w 55" i 65". Siedzą w ciągłej krawędzi 12 x 5 mm dookoła pokrywy, bez uszek i języczków, które mogłyby pękać.
 - **230 V:** gniazdo jest we wnęce z tyłu dolnej belki, obrócone o 30 stopni do tyłu i podpisane „230 V”, więc widać je zza telewizora. Próg pod wnęką zasłania wtyczkę od spodu. Prosta wtyczka C13 wystaje ok. 2 cm za obudowę, dlatego uchwyt ścienny powinien zostawiać co najmniej 2,5 cm do ściany. Zasilacz leży tuż obok: w 55" i 65" pod dolną stalową listwą VESA, w 34" zaraz pod stalową płytą. Przed zdjęciem pokrywy trzeba wyjąć wtyczkę, a zasilacz wymienia się w całości, bez otwierania. Zabezpieczenie części 230 V musi sprawdzić osoba z uprawnieniami.
 - **Wspólne części:** płytka z portami, zasilacz czuwania, gniazdo 230 V i głośniki są identyczne w 34", 55" i 65". Główne zasilacze są dwa: 24 V 350 W w 34" i 24 V 500 W w 55" i 65". Modele 55" i 65" mają też taką samą pokrywę i stalowe listwy.
 - **Do ustalenia:** gwinty w plastiku powinny dostać metalowe wkładki, żeby zniosły wiele odkręceń.
+
+## Noga w wersji 34"
+
+Model 34" ma nogę z regulacją wysokości i odchyłu. Wersje 55" i 65" mają dwie stałe nóżki. Liczby są szacunkami z [modelu 3D](../model-3d/pc-tv-34.step), dla jednej kasety.
+
+![Tył modelu 34 cali w trzech ustawieniach: ekran najniżej, najwyżej i odchylony do tyłu](../obrazy/noga-34.png)
+
+|  | Wartość |
+| --- | --- |
+| Wysokość | 120 mm zakresu, po 60 mm w górę i w dół |
+| Odchył | 15° do tyłu, 3° do przodu |
+| Masa telewizora z nogą | ok. 16,6 kg |
+| Podstawa | stal, 320 x 242 x 8 mm |
+| Siła u góry, która przewraca do tyłu | ok. 27 N, w najwyższej pozycji i przy odchyle 15° |
+
+- **Budowa:** słupek teleskopowy ze ślizgami z tworzywa. W środku sprężyna gazowa niesie ekran, a sprężyna skrętna i podkładki cierne trzymają odchył. Z boku jest pokrętło blokady wysokości.
+- **Zdejmowanie ekranu:** najpierw dokręcić pokrętło i włożyć kołek 4 mm w przegub, bo obie sprężyny są napięte.
+- **Przewody:** potrzebują ok. 12 cm zapasu na zmianę wysokości. Nie prowadź ich między słupkiem a ekranem. Przewodów nie ma w modelu, więc ich ułożenie trzeba sprawdzić.
+- **Ściana:** po odkręceniu czterech śrub M4 zostają gwinty VESA 100 x 100 na uchwyt.
+- **Do sprawdzenia:** siła sprężyn, zaczepy sprężyny skrętnej i stabilność. Powinien to ocenić konstruktor.
 
 ## Rozmiary i proporcje ekranu
 

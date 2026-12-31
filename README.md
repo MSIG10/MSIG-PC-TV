@@ -26,11 +26,18 @@ Telewizor, który jest komputerem PC. Cały komputer to płaska kaseta z tyłu, 
 | Rozdzielczość | 3440 x 1440 | 3840 x 2160 | 3840 x 2160 |
 | Podświetlenie | MiniLED | MiniLED | MiniLED |
 | Grubość bez nogi | 59 mm | 59 mm | 59 mm |
-| Masa z nogą, szacunek | 15,6 kg | 25,5 kg | 32,1 kg |
+| Noga | Regulacja wysokości i odchyłu | Dwie stałe nóżki | Dwie stałe nóżki |
+| Masa z nogą, szacunek | 16,6 kg | 25,5 kg | 32,1 kg |
 | Zasilacz | 24 V, 350 W | 24 V, 500 W | 24 V, 500 W |
 | Montaż na ścianie | VESA 100 x 100 | VESA 300 x 200 | VESA 300 x 200 |
 
 Konkretnej matrycy jeszcze nie wybrano. To główna niewiadoma projektu.
+
+## Noga z regulacją w 34"
+
+![Tył modelu 34 cali w trzech ustawieniach: ekran najniżej, najwyżej i odchylony do tyłu](obrazy/noga-34.png)
+
+Ekran podnosi się i opuszcza w zakresie 120 mm, odchyla o 15° do tyłu i 3° do przodu. Wysokość blokuje pokrętło z boku. Siłę sprężyn i stabilność musi jeszcze sprawdzić konstruktor. Szczegóły są w [specyfikacji](dokumentacja/specyfikacja.md#noga-w-wersji-34).
 
 ## Dwie kasety
 
@@ -104,7 +111,7 @@ Mała stacja z drukowaną obudową na stalowej podstawie. Ma DisplayPort, HDMI, 
 | Elektronika | Jest schemat blokowy i układ styków. Nie ma schematu elektrycznego, projektu płytek ani UEFI |
 | Matryca i skaler | Niewybrane. Dostępność matrycy 34" jest niepewna |
 | Temperatury | Szacunki ręczne, bez pomiaru |
-| Stabilność | Obliczenia z modelu. Najsłabszy kierunek to przewrócenie do tyłu, [szczegóły](dokumentacja/stabilnosc.md) |
+| Stabilność i noga 34" | Obliczenia z modelu. Najsłabszy kierunek to przewrócenie do tyłu, [szczegóły](dokumentacja/stabilnosc.md). Sprężyny regulowanej nogi nie są dobrane, a zaczepy sprężyny skrętnej nie są narysowane |
 | Blokada złącza | Kaseta ma kształt PCIe x8, ale inne napięcia. Wypusty mają utrudnić włożenie jej do komputera, ale nikt ich nie wypróbował i nie działają w każdym gnieździe. Zwykłej karty PCIe w telewizorze nic nie blokuje |
 | Druk 3D i wytrzymałość | Nic jeszcze nie wydrukowano ani nie obciążono |
 | Oprogramowanie | Instrukcja testu nie była sprawdzona na sprzęcie. Program pilota trzeba napisać |

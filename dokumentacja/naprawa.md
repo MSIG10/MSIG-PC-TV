@@ -19,7 +19,7 @@ Telewizor ma być prosto naprawialny: same śruby, bez kleju, a pod jedną pokry
 | Cała kaseta | 2 śruby M3 |
 | SSD lub RAM w kasecie 1 | Kaseta, potem jej radiator (4 śruby M2,5 od spodu) |
 | SSD lub RAM w kasecie 2 | Kaseta, potem jej pokrywa (4 śruby M2,5 od spodu) |
-| Zasilacz, głośnik | Noga lub uchwyt ścienny, kaseta, pokrywa |
+| Zasilacz, głośnik | Noga (w 34" po [zablokowaniu sprężyn](#prace-pod-pokrywą)) lub uchwyt ścienny, kaseta, pokrywa |
 | Płytka z portami | Jak wyżej i panel portów (2 śruby M3). W 34" także stalowy uchwyt VESA |
 
 ![Tył 34 i 55 cali ze stojakiem oraz po zdjęciu stojaka i pokrywy](../obrazy/tyl-i-wnetrze.png)
@@ -45,11 +45,14 @@ Telewizor ma być prosto naprawialny: same śruby, bez kleju, a pod jedną pokry
 
 ## Prace pod pokrywą
 
-1. Odkręć nogę, nóżki albo uchwyt ścienny. W 34" to śruby M4, a w 55" i 65" śruby M6.
-2. Wyjmij kasetę.
-3. Odkręć pokrywę: 12 śrub M3 x 10 w 34", 15 w 55" i 65".
-4. Wymień część. Płytka z portami, głośniki, gniazdo 230 V i zasilacz czuwania są takie same we wszystkich rozmiarach.
-5. Złóż wszystko w odwrotnej kolejności. Śruby w plastiku dokręcaj lekko.
+> ⚠️ **W 34" najpierw zablokuj sprężyny nogi.** Obie są napięte. Bez ekranu noga mogłaby gwałtownie wyskoczyć w górę albo obrócić głowicę.
+
+1. Tylko w 34" z nogą: dokręć pokrętło blokady wysokości z boku słupka i włóż kołek 4 mm w otwór przegubu, przy ekranie ustawionym pionowo. Zostaw obie blokady, dopóki ekran nie wróci na nogę.
+2. Odkręć nogę, nóżki albo uchwyt ścienny. W 34" to śruby M4, a w 55" i 65" śruby M6.
+3. Wyjmij kasetę.
+4. Odkręć pokrywę: 12 śrub M3 x 10 w 34", 15 w 55" i 65".
+5. Wymień część. Płytka z portami, głośniki, gniazdo 230 V i zasilacz czuwania są takie same we wszystkich rozmiarach.
+6. Złóż wszystko w odwrotnej kolejności. Śruby w plastiku dokręcaj lekko. W 34" na końcu wyjmij kołek i poluzuj pokrętło, trzymając ekran.
 
 | Główny zasilacz | Model telewizora | Kandydat |
 | --- | --- | --- |
