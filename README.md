@@ -1,0 +1,123 @@
+# MSIG PC-TV
+
+![Trzy rozmiary telewizora MSIG PC-TV od przodu: 34, 55 i 65 cali](obrazy/trzy-rozmiary.png)
+
+*Obraz z modeli 3D z tego repozytorium. Ekran jest narysowany, a urządzenie jeszcze nie powstało.*
+
+Telewizor, który jest komputerem PC. Cały komputer to płaska kaseta z tyłu, którą wymienia się dwiema śrubami, podobnie jak kartę graficzną w PC.
+
+> ⚠️ **To koncept, nie ma jeszcze prototypu.** Nie buduj ani nie podłączaj do prądu urządzenia według tych plików bez sprawdzenia przez elektronika i osobę z uprawnieniami do 230 V. Zobacz, [co nie jest sprawdzone](#co-nie-jest-sprawdzone).
+
+**Kod QR spod pokrywy przyprowadził Cię tutaj?** Przejdź do [instrukcji naprawy](dokumentacja/naprawa.md).
+
+## Najważniejsze cechy
+
+- **Wymienny komputer:** po latach wymieniasz kasetę, a ekran, głośniki i obudowa zostają.
+- **Zwykły PC:** procesor x86-64, Fedora 45 z Plasma Bigscreen, a do wyboru także inny Linux lub Windows 11. System instaluje się z USB.
+- **Działa bez kasety:** HDMI, DisplayPort i USB-C DP mają pokazywać obraz nawet po jej wyjęciu.
+- **Prosta naprawa:** śruby zamiast kleju, jedna pokrywa i wspólne części w trzech rozmiarach.
+- **Mniej elektrośmieci:** stara kaseta ma działać dalej jako [mini PC](stacja-mini-pc/README.md).
+
+## Trzy rozmiary
+
+| | 34" | 55" | 65" |
+| --- | --- | --- | --- |
+| Proporcje | 21:9 | 16:9 | 16:9 |
+| Rozdzielczość | 3440 x 1440 | 3840 x 2160 | 3840 x 2160 |
+| Podświetlenie | MiniLED | MiniLED | MiniLED |
+| Grubość bez nogi | 59 mm | 59 mm | 59 mm |
+| Masa z nogą, szacunek | 15,6 kg | 25,5 kg | 32,1 kg |
+| Zasilacz | 24 V, 350 W | 24 V, 500 W | 24 V, 500 W |
+| Montaż na ścianie | VESA 100 x 100 | VESA 300 x 200 | VESA 300 x 200 |
+
+Konkretnej matrycy jeszcze nie wybrano. To główna niewiadoma projektu.
+
+## Dwie kasety
+
+![Kaseta 1 z aluminiowym radiatorem i kaseta 2 z kratką wentylatora](obrazy/kasety.png)
+
+| | Kaseta 1: telewizor | Kaseta 2: lekkie granie i praca |
+| --- | --- | --- |
+| Procesor | Intel N100, 4 rdzenie | AMD Ryzen 5 7640U, 6 rdzeni |
+| RAM | 4 GB DDR4 SODIMM | 2x 8 GB DDR5 SODIMM |
+| Dysk NVMe | 128 GB, wymienny | 512 GB, wymienny |
+| Chłodzenie | Bez wentylatora | Wentylator |
+| System | Fedora 45, Plasma Bigscreen | Plasma Bigscreen i Plasma Desktop |
+| Cena części w sklepach, szacunek | ok. 1490 zł | ok. 3200 zł |
+
+Szczegóły są w [specyfikacji](dokumentacja/specyfikacja.md), a ceny na [liście części](dokumentacja/lista-czesci.md).
+
+## Tył i wnętrze
+
+![Tył modeli 34 i 55 cali ze stojakiem oraz po zdjęciu stojaka i pokrywy](obrazy/tyl-i-wnetrze.png)
+
+Wszystko jest skupione w środkowo-dolnej części, w kształcie odwróconej litery T. Płytka z portami, głośniki, gniazdo 230 V i zasilacz czuwania są identyczne we wszystkich rozmiarach. Pomarańczowa linia to podświetlenie ściany (ambient light).
+
+## Porty
+
+![Panel portów z podpisami: AUX OUT, AUX IN, OPTICAL, dwa USB-C, DP, przyciski, ANT, HDMI 1 eARC, HDMI 2, USB-C DP, USB-A i LAN](obrazy/panel-portow.png)
+
+- **Obraz:** 2x HDMI (jedno z eARC), DisplayPort i USB-C DP.
+- **Dane:** 2x USB-C, USB-A i Ethernet.
+- **Telewizja i dźwięk:** antena DVB-T2, jack 3,5 mm wejście i wyjście, wyjście optyczne.
+- **Bezprzewodowo:** Wi-Fi i Bluetooth na wymiennym module.
+
+## Pilot
+
+<img src="obrazy/pilot.png" alt="Pilot z kółkiem kierunków, głośnością, kanałami, przyciskiem myszki i przyciskiem TV/DESKTOP" width="220">
+
+Pilot Bluetooth ma działać też jako myszka: kursor idzie za ruchem dłoni. Przycisk TV/DESKTOP przełącza między telewizorem a zwykłym pulpitem. Pomarańczowy suwak z boku fizycznie wyłącza mikrofon. Elektronika i program pilota nie są jeszcze gotowe.
+
+## Stara kaseta jako mini PC
+
+![Stacja mini PC z kasetą, z czterech stron](obrazy/stacja-mini-pc.png)
+
+Mała stacja z drukowaną obudową na stalowej podstawie. Ma DisplayPort, HDMI, USB-C i USB-A na dane, Ethernet, jack oraz w standardzie Wi-Fi i Bluetooth. Zasila ją osobne gniazdo USB-C. Obudowę można już wydrukować na próbę, ale płytki elektroniczne trzeba dopiero zaprojektować. Pliki i składanie: [stacja-mini-pc](stacja-mini-pc/README.md).
+
+## Od czego zacząć
+
+1. **Sprawdź pomysł tanio:** [test na zwykłym monitorze](dokumentacja/tani-test.md) kosztuje ok. 1570 zł i nie wymaga budowania niczego.
+2. **Obejrzyj modele:** pliki STEP są w katalogu [model-3d](model-3d/README.md).
+3. **Zaprojektuj własną kasetę:** opis złącza i wymiarów jest w [otwartym standardzie](standard-kasety/README.md).
+
+## Co jest w repozytorium
+
+| Katalog | Zawartość |
+| --- | --- |
+| [dokumentacja/specyfikacja.md](dokumentacja/specyfikacja.md) | Kasety, porty, rozmiary i instalacja systemu |
+| [dokumentacja/schemat-polaczen.md](dokumentacja/schemat-polaczen.md) | Schemat blokowy, zasilanie i układ 98 styków |
+| [dokumentacja/lista-czesci.md](dokumentacja/lista-czesci.md) | Części, ceny i otwarte sprawy |
+| [dokumentacja/naprawa.md](dokumentacja/naprawa.md) | Instrukcja naprawy |
+| [dokumentacja/stabilnosc.md](dokumentacja/stabilnosc.md) | Masy, przewrócenie i montaż na ścianie |
+| [dokumentacja/tani-test.md](dokumentacja/tani-test.md) | Test systemu i telewizji na gotowym mini PC |
+| [standard-kasety](standard-kasety/README.md) | Otwarty standard kasety, wersja robocza 0.1 |
+| [model-3d](model-3d/README.md) | Pliki STEP telewizorów, kaset i pilota |
+| [stacja-mini-pc](stacja-mini-pc/README.md) | Model, pliki do druku i składanie stacji |
+| [druk-probny](druk-probny/README.md) | Pliki STL kasety i pilota do przymiarki |
+| [kod-qr](kod-qr/README.md) | Naklejka serwisowa z kodem QR |
+
+## Co nie jest sprawdzone
+
+| Obszar | Stan |
+| --- | --- |
+| Zasilanie 230 V | Tylko założenia. Izolację, uziemienie i temperaturę musi sprawdzić osoba z uprawnieniami |
+| Elektronika | Jest schemat blokowy i układ styków. Nie ma schematu elektrycznego, projektu płytek ani UEFI |
+| Matryca i skaler | Niewybrane. Dostępność matrycy 34" jest niepewna |
+| Temperatury | Szacunki ręczne, bez pomiaru |
+| Stabilność | Obliczenia z modelu. Najsłabszy kierunek to przewrócenie do tyłu, [szczegóły](dokumentacja/stabilnosc.md) |
+| Blokada złącza | Kaseta ma kształt PCIe x8, ale inne napięcia. Wypusty mają utrudnić włożenie jej do komputera, ale nikt ich nie wypróbował i nie działają w każdym gnieździe. Zwykłej karty PCIe w telewizorze nic nie blokuje |
+| Druk 3D i wytrzymałość | Nic jeszcze nie wydrukowano ani nie obciążono |
+| Oprogramowanie | Instrukcja testu nie była sprawdzona na sprzęcie. Program pilota trzeba napisać |
+| Zakłócenia (EMC) | Niezmierzone |
+
+## Jak pomóc
+
+Najbardziej przyda się pomoc elektronika, wyniki [taniego testu](dokumentacja/tani-test.md) i zdjęcia próbnych wydruków. Uwagi można zgłaszać w zakładce Issues.
+
+Podobny projekt: [MSIG PC-PHONE](https://github.com/MSIG10/MSIG-PC-PHONE-01-7), telefon, który jest komputerem PC.
+
+## Licencje
+
+Sprzęt: CERN-OHL-S-2.0. Otwarty standard kasety: CERN-OHL-W-2.0. Dokumentacja i obrazy: CC BY-SA 4.0. Dokładny podział jest w [LICENCJE.md](LICENCJE.md).
+
+Projekt powstał z pomocą Claude (Anthropic). Nazwy producentów i układów należą do ich właścicieli i służą tylko do opisu. Projekt nie jest z nimi powiązany.
