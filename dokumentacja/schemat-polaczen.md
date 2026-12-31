@@ -170,7 +170,7 @@ Styk 1 jest najbliżej krótszej części złącza. Między stykami 11 i 12 jest
 | 39 | CLKREQ1# | ID\_INT# |
 | 40 | CLKREQ2# | CASS\_PGOOD |
 | 41 | GND | GND |
-| 42 | PWR\_BTN# | rezerwa |
+| 42 | PWR\_BTN# | USB4\_EN# |
 | 43 | SLP\_S3# | rezerwa |
 | 44 | SLP\_S5# | rezerwa |
 | 45 | BOOT\_MENU# | rezerwa |
@@ -178,6 +178,8 @@ Styk 1 jest najbliżej krótszej części złącza. Między stykami 11 i 12 jest
 | 47 | UART\_RX | rezerwa |
 | 48 | GND | GND |
 | 49 | GND | PRSNT2# |
+
+Styk B42 (USB4\_EN#) służy tylko stacji mini PC i [opcjonalnemu trybowi USB4](../standard-kasety/README.md#opcjonalny-tryb-usb4). Telewizor zostawia go niepodłączony.
 
 - **PRSNT1# i PRSNT2#:** wykrycie, że kaseta jest wsunięta do końca.
 - **PCIE1:** Ethernet. **PCIE2:** moduł Wi-Fi.

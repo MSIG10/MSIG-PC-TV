@@ -101,7 +101,7 @@ Obudowę można już wydrukować na próbę, ale płytki elektroniczne trzeba do
 | [dokumentacja/naprawa.md](dokumentacja/naprawa.md) | Instrukcja naprawy |
 | [dokumentacja/stabilnosc.md](dokumentacja/stabilnosc.md) | Masy, przewrócenie i montaż na ścianie |
 | [dokumentacja/tani-test.md](dokumentacja/tani-test.md) | Test systemu i telewizji na gotowym mini PC |
-| [standard-kasety](standard-kasety/README.md) | Otwarty standard kasety, wersja robocza 0.1 |
+| [standard-kasety](standard-kasety/README.md) | Otwarty standard kasety, wersja robocza 0.2 |
 | [model-3d](model-3d/README.md) | Pliki STEP telewizorów, kaset i pilota |
 | [stacja-mini-pc](stacja-mini-pc/README.md) | Model, pliki do druku i składanie stacji |
 | [druk-probny](druk-probny/README.md) | Pliki STL kasety i pilota do przymiarki |
