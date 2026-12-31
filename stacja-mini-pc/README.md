@@ -23,6 +23,7 @@ Można wydrukować obudowę i sprawdzić kształt, śruby oraz dostęp do portó
 | USB-C | USB-C na dane | Przód |
 | AUDIO | Jack 3,5 mm | Przód |
 | POWER | Włącznik, pod nim dioda | Przód |
+| eGPU | USB-C (USB4) do zewnętrznej karty graficznej, aktywny tylko z kasetą, która ma USB4 | Za kasetą |
 | USB-A | USB-A | Za kasetą |
 | HDMI | HDMI, wyjście obrazu | Za kasetą |
 | DP | DisplayPort, wyjście obrazu | Za kasetą |
@@ -42,6 +43,25 @@ Złącze kasety ma jedno wyjście DisplayPort, więc DP i HDMI dzielą to samo �
 
 MST musi obsługiwać także komputer w kasecie. Trzeba to sprawdzić na prawdziwej kasecie w Windows i w Linuksie.
 
+### Zewnętrzna karta graficzna (eGPU)
+
+Stacja jest jedna dla obu kaset i dla przyszłych kaset zgodnych ze standardem. Port eGPU jest w niej zawsze. Po włożeniu kasety stacja odczytuje jej pamięć ID: gdy kaseta ma USB4, port się włącza, a gdy nie ma, port jest nieaktywny. Pozostałe porty mają działać w obu przypadkach.
+
+| Kaseta | Port eGPU | Dlaczego |
+| --- | --- | --- |
+| Kaseta 1, Intel N100 | Nieaktywny | [Intel podaje](https://www.intel.com/content/www/us/en/products/sku/231803/specifications.html) tylko USB 2.0 i 3.2 |
+| Kaseta 2, Ryzen 5 7640U | Ma być aktywny | [Procesor ma USB4](https://www.notebookcheck.net/AMD-Ryzen-5-7640U-Processor-Benchmarks-and-Specs.716513.0.html), a użytkownicy laptopów z tej serii [podłączają eGPU](https://community.frame.work/t/egpu-with-amd-processor/36535) |
+| Przyszłe kasety | Zależy od kasety | Decyduje wpis o USB4 w pamięci ID |
+
+Założenia projektu:
+
+- **Złącze:** cztery pary styków DisplayPort mają drugi, opcjonalny tryb USB4. Domyślny jest DisplayPort, więc telewizory działają bez zmian. Szczegóły są w [otwartym standardzie kasety](../standard-kasety/README.md).
+- **Kaseta 2:** jej płyta główna musi doprowadzić USB4 procesora do złącza. Trzeba to uwzględnić przed zaprojektowaniem płyty.
+- **Stacja:** potrzebny jest kontroler USB4, np. [Intel JHL8440](https://www.intel.com/content/www/us/en/products/sku/189982/intel-jhl8440-thunderbolt-4-controller/specifications.html) (cena katalogowa 12,05 USD), i układ przełączający oba tryby. Z tego samego łącza korzystają wtedy DP i HDMI, więc przepustowość jest wspólna.
+- **Zasilanie:** eGPU musi mieć własną obudowę i zasilacz. Stacja jej nie zasila.
+
+Największe ryzyko to jakość sygnału USB4 na złączu krawędziowym. Elektronik musi ją zasymulować i zmierzyć. Do tego czasu nie wiadomo, czy eGPU zadziała.
+
 ## Części jednej stacji
 
 | Część | Sztuk | Skąd |
@@ -52,7 +72,7 @@ MST musi obsługiwać także komputer w kasecie. Trzeba to sprawdzić na prawdzi
 | Śruba M3 x 10 z łbem stożkowym, ISO 10642 | 4 | Do podstawy |
 | Mosiężna wkładka M3 do wtapiania, średnica 4 mm, długość 5,7 mm | 9 | Sklep |
 | Gumowa stopka samoprzylepna 10 x 2,5 mm | 4 | Sklep |
-| Płytka z portami 64 x 90 mm | 1 | Do zaprojektowania |
+| Płytka z portami 64 x 101 mm, u góry zwężona do 28 mm | 1 | Do zaprojektowania |
 | Płytka kątowa z gniazdem kasety i przednimi portami | 1 | Do zaprojektowania |
 | Karta Wi-Fi i Bluetooth M.2 2230 (klucz E) z 2 antenami | 1 | Sklep |
 
@@ -100,7 +120,7 @@ Po złożeniu próbnego wydruku sprawdź:
 - [ ] Pokrywa i korpus schodzą się bez szpary
 - [ ] Stacja stoi równo i nie przewraca się przy lekkim pchnięciu
 - [ ] Wspornik nie wygina się przy dokręcaniu śrub
-- [ ] Wtyczki HDMI, DP i LAN mieszczą się obok siebie
+- [ ] Wtyczki wszystkich portów za kasetą mieszczą się obok siebie, zwłaszcza eGPU i USB-A
 - [ ] Napisy przy portach są czytelne
 
 Model 3D całej stacji: [stacja-mini-pc.step](stacja-mini-pc.step). Pliki do druku: [3MF](stacja-prototyp-druk.3mf). Stalowa podstawa: [STEP](podstawa.step). Zasady działania złącza: [otwarty standard kasety](../standard-kasety/README.md).

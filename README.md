@@ -79,7 +79,11 @@ Pilot Bluetooth ma działać też jako myszka: kursor idzie za ruchem dłoni. Pr
 
 ![Stacja mini PC z kasetą, z czterech stron](obrazy/stacja-mini-pc.png)
 
-Mała stacja z drukowaną obudową na stalowej podstawie. Ma DisplayPort, HDMI, USB-C i USB-A na dane, Ethernet, jack oraz w standardzie Wi-Fi i Bluetooth. Zasila ją osobne gniazdo USB-C. Obudowę można już wydrukować na próbę, ale płytki elektroniczne trzeba dopiero zaprojektować. Pliki i składanie: [stacja-mini-pc](stacja-mini-pc/README.md).
+Mała stacja z drukowaną obudową na stalowej podstawie. Ma DisplayPort, HDMI, USB-C i USB-A na dane, Ethernet, jack oraz w standardzie Wi-Fi i Bluetooth. Zasila ją osobne gniazdo USB-C.
+
+Stacja jest jedna dla wszystkich zgodnych kaset, także przyszłych. Port eGPU (USB-C, USB4) do zewnętrznej karty graficznej jest w niej zawsze, a przy kasecie bez USB4, np. kasecie 1, jest nieaktywny. Nie sprawdzono tego na prototypie.
+
+Obudowę można już wydrukować na próbę, ale płytki elektroniczne trzeba dopiero zaprojektować. Pliki i składanie: [stacja-mini-pc](stacja-mini-pc/README.md).
 
 ## Od czego zacząć
 
@@ -113,6 +117,7 @@ Mała stacja z drukowaną obudową na stalowej podstawie. Ma DisplayPort, HDMI, 
 | Temperatury | Szacunki ręczne, bez pomiaru |
 | Stabilność i noga 34" | Obliczenia z modelu. Najsłabszy kierunek to przewrócenie do tyłu, [szczegóły](dokumentacja/stabilnosc.md). Sprężyny regulowanej nogi nie są dobrane, a zaczepy sprężyny skrętnej nie są narysowane |
 | Blokada złącza | Kaseta ma kształt PCIe x8, ale inne napięcia. Wypusty mają utrudnić włożenie jej do komputera, ale nikt ich nie wypróbował i nie działają w każdym gnieździe. Zwykłej karty PCIe w telewizorze nic nie blokuje |
+| Port eGPU w stacji | Tylko założenie. Nie wiadomo, czy sygnał USB4 przejdzie przez złącze kasety. Płyta kasety 2 musi go dopiero doprowadzić |
 | Druk 3D i wytrzymałość | Nic jeszcze nie wydrukowano ani nie obciążono |
 | Oprogramowanie | Instrukcja testu nie była sprawdzona na sprzęcie. Program pilota trzeba napisać |
 | Zakłócenia (EMC) | Niezmierzone |

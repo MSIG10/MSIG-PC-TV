@@ -163,4 +163,4 @@ Intel N150 nie jest wymieniony na tej liście Microsoftu, co jest drugim powodem
 - **Dostępność N100:** układ jest z 2023 r. i Intel nie podaje dla niego wersji do urządzeń wbudowanych. Przed produkcją trzeba potwierdzić dostawy.
 - **Tuner:** konkretny model nie jest wybrany. Musi mieć DVB-T2 oraz sterowniki dla Linuksa i Windows 11.
 - **Licencje kodeków:** przy sprzedaży telewizora z HEVC trzeba sprawdzić opłaty licencyjne.
-- **Płyty główne:** obie są własnym projektem. Jest już [koncepcja połączeń i układ styków](schemat-polaczen.md), ale nie ma pełnego schematu elektrycznego ani oprogramowania UEFI.
+- **Płyty główne:** obie są własnym projektem. Jest już [koncepcja połączeń i układ styków](schemat-polaczen.md), ale nie ma pełnego schematu elektrycznego ani oprogramowania UEFI. Płyta kasety 2 ma doprowadzić USB4 procesora do złącza, żeby działał port eGPU w [stacji mini PC](../stacja-mini-pc/README.md#zewnętrzna-karta-graficzna-egpu).
