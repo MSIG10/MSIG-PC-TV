@@ -1,6 +1,6 @@
 # MSIG PC-TV
 
-![Trzy rozmiary telewizora MSIG PC-TV od przodu: 34, 55 i 65 cali](obrazy/trzy-rozmiary.png)
+![Trzy rozmiary telewizora MSIG PC-TV w 3D, od lewej: 34, 55 i 65 cali](obrazy/trzy-rozmiary.png)
 
 *Obraz z modeli 3D z tego repozytorium. Ekran jest narysowany, a urządzenie jeszcze nie powstało.*
 
