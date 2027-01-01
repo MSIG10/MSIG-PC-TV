@@ -13,7 +13,7 @@ Telewizor, który jest komputerem PC. Cały komputer to płaska kaseta z tyłu, 
 ## Najważniejsze cechy
 
 - **Wymienny komputer:** po latach wymieniasz kasetę, a ekran, głośniki i obudowa zostają.
-- **Zwykły PC:** procesor x86-64, Fedora 45 z Plasma Bigscreen, a do wyboru także inny Linux lub Windows 11. System instaluje się z USB.
+- **Zwykły PC:** procesor x86-64, Fedora 45 z Plasma Bigscreen, a do wyboru także inny Linux lub Windows 11. System instaluje się z USB. Na kasecie 1 można dodatkowo spróbować nieoficjalnego [Android TV](dokumentacja/specyfikacja.md#android-tv-na-kasecie-1), ale nie sprawdzono go na Intel N100. Domyślna zostaje Fedora.
 - **Działa bez kasety:** HDMI, DisplayPort i USB-C DP mają pokazywać obraz nawet po jej wyjęciu.
 - **Prosta naprawa:** śruby zamiast kleju, jedna pokrywa i wspólne części w trzech rozmiarach.
 - **Mniej elektrośmieci:** stara kaseta ma działać dalej jako [mini PC](stacja-mini-pc/README.md).

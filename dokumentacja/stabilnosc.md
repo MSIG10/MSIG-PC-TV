@@ -25,6 +25,6 @@ Dla 34" podano najgorsze ustawienie regulowanej nogi: ekran najwyżej, do tyłu 
 | --- | --- | --- |
 | Rozstaw VESA | 100 x 100 mm, M4 | 300 x 200 mm, M6 |
 
-- Uchwyt powinien zostawić co najmniej 2,5 cm do ściany, bo prosta wtyczka 230 V wystaje ok. 2 cm za obudowę.
+- Prosta wtyczka 230 V o długości do 7 cm z odgiętką ma się mieścić w obrysie obudowy, więc nie wymaga dodatkowego odstępu od ściany. Odstęp potrzebny do chłodzenia kasety i zasilacza trzeba dopiero ustalić pomiarem.
 - Gwinty VESA są ślepe, a za nimi blisko leży elektronika. Długość śrub trzeba dobrać według modelu 3D.
 - Nośność uchwytu i kołków dobierz do masy telewizora i rodzaju ściany.

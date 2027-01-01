@@ -49,7 +49,7 @@ Zasada projektu: wszystko ma być prosto naprawialne. Tył ma kształt odwrócon
 | Płytka z portami | Jak wyżej i panel portów, 2 śruby M3. W 34" także stalowy uchwyt VESA |
 
 - **Śruby:** kaseta, pokrywa i panel portów mają takie same śruby M3 x 10. Pokrywa ma ich 12 w 34" i 15 w 55" i 65". Siedzą w ciągłej krawędzi 12 x 5 mm dookoła pokrywy, bez uszek i języczków, które mogłyby pękać.
-- **230 V:** gniazdo jest we wnęce z tyłu dolnej belki, obrócone o 30 stopni do tyłu i podpisane „230 V”, więc widać je zza telewizora. Próg pod wnęką zasłania wtyczkę od spodu. Prosta wtyczka C13 wystaje ok. 2 cm za obudowę, dlatego uchwyt ścienny powinien zostawiać co najmniej 2,5 cm do ściany. Zasilacz leży tuż obok: w 55" i 65" pod dolną stalową listwą VESA, w 34" zaraz pod stalową płytą. Przed zdjęciem pokrywy trzeba wyjąć wtyczkę, a zasilacz wymienia się w całości, bez otwierania. Zabezpieczenie części 230 V musi sprawdzić osoba z uprawnieniami.
+- **230 V:** gniazdo jest we wnęce z tyłu dolnej belki, obrócone o 5 stopni do tyłu. Podpis „230 V” jest obok, na płaskim tyle. Próg pod wnęką zasłania wtyczkę od spodu. Prosta wtyczka C13 o długości do 7 cm z odgiętką ma się mieścić w obrysie obudowy, a przewód schodzi w dół przez wycięcie w progu. W 55" i 65" plastikowy tył gniazda jest ok. 6 mm od stalowej listwy, więc styki 230 V trzeba tam osłonić izolacją. Zasilacz leży tuż obok: w 55" i 65" pod dolną stalową listwą VESA, w 34" zaraz pod stalową płytą. Przed zdjęciem pokrywy trzeba wyjąć wtyczkę, a zasilacz wymienia się w całości, bez otwierania. Zabezpieczenie części 230 V musi sprawdzić osoba z uprawnieniami.
 - **Wspólne części:** płytka z portami, zasilacz czuwania, gniazdo 230 V i głośniki są identyczne w 34", 55" i 65". Główne zasilacze są dwa: 24 V 350 W w 34" i 24 V 500 W w 55" i 65". Modele 55" i 65" mają też taką samą pokrywę i stalowe listwy.
 - **Do ustalenia:** gwinty w plastiku powinny dostać metalowe wkładki, żeby zniosły wiele odkręceń.
 
@@ -158,6 +158,21 @@ Intel N150 nie jest wymieniony na tej liście Microsoftu, co jest drugim powodem
 - **Fedora:** [Plasma Bigscreen jest w pakietach Fedory 45](https://packages.fedoraproject.org/pkgs/plasma-bigscreen/plasma-bigscreen/index.html). Kodeki HEVC trzeba doinstalować, np. z [RPM Fusion](https://discussion.fedoraproject.org/t/how-do-i-enable-h265-hevc-playback-in-fedora-43-or-44-2026/147870). Bez nich TV z anteny nie pokaże obrazu.
 - **Windows 11:** nie ma Plasma Bigscreen, więc obsługa pilotem będzie gorsza. Potrzebna jest też licencja i sterownik tunera dla Windows.
 - **Wspólna płytka:** pilot i przyciski mają zgłaszać się jako zwykła klawiatura USB, więc działają w obu systemach. Tuner jest na USB, a Wi-Fi i Ethernet na PCIe. Potrzebują sterowników dostępnych w Linuksie i Windows 11.
+
+### Android TV na kasecie 1
+
+Android TV może być systemem dodatkowym, a Fedora z Plasma Bigscreen zostaje domyślna. Nie sprawdzono tego na Intel N100.
+
+| Sposób | Co to jest | Ograniczenia |
+| --- | --- | --- |
+| Android TV wewnątrz Fedory (zalecany) | [Waydroid-ATV](https://github.com/supechicken/waydroid-androidtv-builds), Android TV 13 dla x86-64, z aplikacjami Google lub bez | Widevine L3. Jedna osoba z [podobnym zestawem na Fedorze 45](https://forum.level1techs.com/t/my-journey-to-make-my-own-custom-androidtv-experience-from-a-mini-pc-using-fedora-45/261151) miała kłopoty z YouTube |
+| Android TV zamiast Fedory | [LineageOS TV x86](https://sourceforge.net/projects/lineageos-tv-x86/), nieoficjalny, wersja 21 z 31 marca 2026 | Różne wyniki u użytkowników. Tuner i przycisk TV / DESKTOP trzeba by dopisać |
+| Oficjalny Google TV | System z certyfikatem Google | Wymaga współpracy producenta z Google. Obrazu do samodzielnej instalacji na x86 nie znaleziono |
+
+- **Filmy z serwisów:** zabezpieczenie Widevine L3 [ogranicza obraz poniżej HD](https://www.androidauthority.com/widevine-explained-821935/), np. w Netflixie.
+- **Aplikacje Google:** na urządzeniu bez certyfikatu [nie są licencjonowane](https://support.google.com/googleplay/answer/7165974), więc nie można go sprzedawać jako Google TV.
+- **Najprostszy sposób na pełną jakość:** certyfikowana przystawka Google TV w porcie HDMI.
+- **HDMI, DP i głośność:** obsługuje je stała płytka, więc mają działać z każdym systemem.
 
 ## Ryzyka i otwarte decyzje
 
