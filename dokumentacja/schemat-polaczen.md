@@ -1,6 +1,6 @@
 # Schemat połączeń
 
-Stan na 31 grudnia 2026.
+Stan na 1 stycznia 2027.
 
 > ⚠️ To koncept bez prototypu. Przed zamówieniem płytek elektronik musi przygotować pełny schemat elektryczny.
 
@@ -16,6 +16,7 @@ flowchart LR
   end
   Z{{"Złącze krawędziowe<br/>98 styków"}}
   subgraph P["Stała płytka w telewizorze"]
+    U4["Kontroler USB4"]
     SW["Przełącznik DisplayPort"]
     SK["Skaler obrazu"]
     AU["Dźwięk"]
@@ -25,7 +26,7 @@ flowchart LR
   end
   CPU --- Z
   ID --- Z
-  Z -- "DisplayPort albo USB4" --- U4["Kontroler USB4"]
+  Z -- "DisplayPort albo USB4" --- U4
   U4 -- "obraz" --> SW --> SK
   U4 --- EG["Port USB4 eGPU"]
   Z -- "USB 3.2 i 2.0" --- HUB

@@ -1,6 +1,6 @@
 # Specyfikacja kaset i telewizora
 
-Stan na 31 grudnia 2026.
+Stan na 1 stycznia 2027.
 
 > ⚠️ To koncept bez prototypu. Temperatury, masy i pobór mocy to szacunki, a nie pomiary.
 

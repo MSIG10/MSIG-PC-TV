@@ -1,6 +1,6 @@
 # Lista części i ceny
 
-Stan na 31 grudnia 2026.
+Stan na 1 stycznia 2027.
 
 > ⚠️ To koncept bez prototypu. Ceny odczytano 30 i 31 grudnia 2026. To orientacyjne ceny pojedynczych sztuk.
 
