@@ -99,7 +99,8 @@ Porty są z boku telewizora i służą obu kasetom. Wszystkie opisy biegną pion
 | USB-C z obrazem, wejście, podpis „USB-C DP” | 1 | Ma działać bez kasety |
 | DisplayPort 1.4, wejście, podpis „DP” | 1 | Dla mocnego zewnętrznego PC, bez przejściówki. Ma działać bez kasety. Odświeżanie zależy od matrycy i skalera |
 | USB-A | 1 | Starsze pendrive’y i klawiatury |
-| USB-C na dane, podpis „USB-C” | 2 | Pendrive, dysk, klawiatura, instalacja systemu |
+| USB4 do zewnętrznej karty graficznej, podpis „USB4 eGPU” | 1 | Działa z kasetą, która ma USB4, np. z kasetą 2. Z kasetą 1 jest nieaktywny. Obraz z karty wraca osobnym przewodem do DP, HDMI albo USB-C DP |
+| USB-C na dane, podpis „USB-C” | 1 | Pendrive, dysk, klawiatura, instalacja systemu |
 | Ethernet | 1 |  |
 | Antena | 1 | DVB-T2 |
 | Jack 3,5 mm, wyjście | 1 | Słuchawki lub głośniki, zielony |
@@ -141,7 +142,7 @@ Ryzen 5 7640U ma mocniejszą grafikę niż nowszy Ryzen AI 5 340: [12,5 do 8,7 p
 
 Obie kasety mają zwykłe UEFI, więc system instaluje się z pendrive’a tak jak na komputerze.
 
-1. Włóż pendrive z instalatorem do portu USB-A albo USB-C bez dopisku „DP” i podłącz klawiaturę USB.
+1. Włóż pendrive z instalatorem do portu USB-A albo USB-C z samym podpisem „USB-C” i podłącz klawiaturę USB.
 2. Przytrzymaj przycisk „Źródło” z boku telewizora i włącz go. To propozycja skrótu do menu startowego.
 3. Wybierz pendrive i zainstaluj system na dysku NVMe w kasecie.
 
@@ -163,4 +164,4 @@ Intel N150 nie jest wymieniony na tej liście Microsoftu, co jest drugim powodem
 - **Dostępność N100:** układ jest z 2023 r. i Intel nie podaje dla niego wersji do urządzeń wbudowanych. Przed produkcją trzeba potwierdzić dostawy.
 - **Tuner:** konkretny model nie jest wybrany. Musi mieć DVB-T2 oraz sterowniki dla Linuksa i Windows 11.
 - **Licencje kodeków:** przy sprzedaży telewizora z HEVC trzeba sprawdzić opłaty licencyjne.
-- **Płyty główne:** obie są własnym projektem. Jest już [koncepcja połączeń i układ styków](schemat-polaczen.md), ale nie ma pełnego schematu elektrycznego ani oprogramowania UEFI. Płyta kasety 2 ma doprowadzić USB4 procesora do złącza, żeby działał port eGPU w [stacji mini PC](../stacja-mini-pc/README.md#zewnętrzna-karta-graficzna-egpu).
+- **Płyty główne:** obie są własnym projektem. Jest już [koncepcja połączeń i układ styków](schemat-polaczen.md), ale nie ma pełnego schematu elektrycznego ani oprogramowania UEFI. Płyta kasety 2 ma doprowadzić USB4 procesora do złącza, żeby działał port eGPU w telewizorze i w [stacji mini PC](../stacja-mini-pc/README.md#zewnętrzna-karta-graficzna-egpu).

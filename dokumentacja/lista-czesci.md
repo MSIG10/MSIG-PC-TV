@@ -24,6 +24,7 @@ To ceny pojedynczych sztuk, a nie koszt produkcji. Własna płyta kasety w serii
 | Skaler | Kandydat: Realtek RTD2718Q, [HDMI 2.0 i DP 1.4](https://www.gcct.co.kr/theme/gcct/02/product02.php) | Zapytanie do dystrybutora |
 | Gniazdo DisplayPort | Kandydat: Molex 47272-0001, kątowe, 20 styków. Wymiary trzeba porównać z rysunkiem producenta | Jeszcze niesprawdzona |
 | Przełącznik DisplayPort 2:1 | Kandydat: TI HD3SS214, DP 1.4. Wybiera USB-C DP albo kasetę | Jeszcze niesprawdzona |
+| Kontroler USB4 dla eGPU | Kandydat: Intel JHL8440, 40 Gb/s. Dzieli sygnał z kasety na obraz dla skalera i port eGPU. Może być potrzebny też układ wzmacniający sygnał | 13,62 USD, cena katalogowa producenta |
 | eARC | [Lattice SiI9438](https://www.latticesemi.com/en/Products/ASSPs/HDMI21eARC), jeśli skaler nie ma eARC | Zapytanie do dystrybutora |
 | Zasilacz | 34": [Mean Well UHP-350-24](https://www.buerklin.com/en/p/mean-well/built-in-power-supplies/uhp-350-24/62C2072/). 55" i 65": [Mean Well UHP-500-24](https://onninen.pl/en/product/MEAN-WELL-Switching-power-supply-500W-24V-20-9A-UHP-500-24-UHP-500-24-526304). Oba 24 V, bez wentylatora | ok. 224 zł (34") / ok. 440 zł brutto (55", 65") |
 | Tuner | [Hauppauge WinTV-soloHD](https://www.kaufland.pl/product/310614338/), DVB-T2/C na USB, do prototypu | ok. 346 zł |

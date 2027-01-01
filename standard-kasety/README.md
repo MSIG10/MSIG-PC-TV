@@ -156,7 +156,7 @@ Najprostsza zgodna kaseta potrzebuje zasilania, pamięci ID, DisplayPort, jednej
 | SLP\_S3# | kaseta → TV | Może | Stan niski: system jest uśpiony |
 | BOOT\_MENU# | TV → kaseta | Powinna | Stan niski przy starcie otwiera menu startowe |
 | UART\_TX, UART\_RX | nazwy od strony kasety | Może | Konsola serwisowa, 115200 b/s |
-| USB4\_EN# | stacja → kaseta | Musi, jeśli kaseta ma USB4 | Stan niski przy starcie włącza tryb USB4. Telewizor zostawia styk niepodłączony |
+| USB4\_EN# | stacja → kaseta | Musi, jeśli kaseta ma USB4 | Stan niski przy starcie włącza tryb USB4. Używa go stacja i telewizor |
 
 - **Poziomy:** sterowanie, I2C i UART używają 3,3 V. Sygnały z # to otwarty dren, aktywny w stanie niskim, z rezystorem podciągającym po stronie odbiornika. Rezystory I2C są w telewizorze.
 - **Kondensatory szeregowe:** są po stronie nadajnika. Kaseta ma je na DisplayPort, USB3\_TX i PCIE\_TX.
@@ -203,13 +203,14 @@ Puste gniazdo jest bez napięcia. Telewizor podaje 24 V dopiero po wykryciu kase
 
 > ⚠️ Tego trybu nikt jeszcze nie symulował ani nie mierzył. To propozycja, a nie potwierdzona funkcja.
 
-Kaseta z USB4 ma przesyłać przez złącze sygnał dla zewnętrznej karty graficznej (eGPU). Decyduje o tym pamięć ID, a nie lista modeli, więc ta sama stacja ma obsłużyć obecne i przyszłe kasety zgodne ze standardem.
+Kaseta z USB4 ma przesyłać przez złącze sygnał dla zewnętrznej karty graficznej (eGPU). Decyduje o tym pamięć ID, a nie lista modeli, więc ta sama stacja i ten sam telewizor mają obsłużyć obecne i przyszłe kasety zgodne ze standardem.
 
-| Kaseta | Tryb złącza w stacji | Port eGPU |
+| Kaseta | Tryb złącza | Port eGPU |
 | --- | --- | --- |
 | Bez USB4, np. Intel N100 | DisplayPort | Nieaktywny, reszta portów działa |
 | Z USB4, np. [Ryzen 5 7640U](https://www.notebookcheck.net/AMD-Ryzen-5-PRO-7640U-Processor-Benchmarks-and-Specs.725654.0.html) | USB4 | Aktywny |
-| Dowolna w telewizorze | DisplayPort | Nie ma takiego portu |
+
+W tym rozdziale „stacja” oznacza też telewizor z portem „USB4 eGPU”. W telewizorze kontroler USB4 przekazuje obraz z kasety do skalera.
 
 W trybie USB4 cztery pary DisplayPort zmieniają znaczenie. Pozostałe styki działają bez zmian.
 
@@ -322,6 +323,7 @@ Wersja ma dwie liczby, np. 1.2. Pierwsza zmienia się, gdy stare kasety przestaj
 | --- | --- | --- |
 | 0.1 | 31 grudnia 2026 | Pierwszy opis roboczy |
 | 0.2 | 31 grudnia 2026 | Opcjonalny tryb USB4: styk B42, bit funkcji 7 i bajt 0x13 |
+| 0.2 | 1 stycznia 2027 | Poprawka opisu: z trybu USB4 korzysta też telewizor. Wymagania dla kaset bez zmian |
 
 ## Lista kontrolna zgodności
 

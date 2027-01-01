@@ -55,9 +55,9 @@ Stacja jest jedna dla obu kaset i dla przyszłych kaset zgodnych ze standardem. 
 
 Założenia projektu:
 
-- **Złącze:** cztery pary styków DisplayPort mają drugi, opcjonalny tryb USB4. Domyślny jest DisplayPort, więc telewizory działają bez zmian. Szczegóły są w [otwartym standardzie kasety](../standard-kasety/README.md#opcjonalny-tryb-usb4), wersja 0.2.
+- **Złącze:** cztery pary styków DisplayPort mają drugi, opcjonalny tryb USB4. Domyślny jest DisplayPort. Z tego samego trybu ma korzystać port USB4 eGPU w telewizorze. Szczegóły są w [otwartym standardzie kasety](../standard-kasety/README.md#opcjonalny-tryb-usb4), wersja 0.2.
 - **Kaseta 2:** jej płyta główna musi doprowadzić USB4 procesora do złącza. Trzeba to uwzględnić przed zaprojektowaniem płyty.
-- **Stacja:** potrzebny jest kontroler USB4, np. [Intel JHL8440](https://www.intel.com/content/www/us/en/products/sku/189982/intel-jhl8440-thunderbolt-4-controller/specifications.html) (cena katalogowa 12,05 USD), i układ przełączający oba tryby. Z tego samego łącza korzystają wtedy DP i HDMI, więc przepustowość jest wspólna.
+- **Stacja:** potrzebny jest kontroler USB4, np. [Intel JHL8440](https://www.intel.com/content/www/us/en/products/sku/189982/intel-jhl8440-thunderbolt-4-controller/specifications.html) (cena katalogowa 13,62 USD), i układ przełączający oba tryby. Z tego samego łącza korzystają wtedy DP i HDMI, więc przepustowość jest wspólna.
 - **Zasilanie:** eGPU musi mieć własną obudowę i zasilacz. Stacja jej nie zasila.
 - **Menu startowe:** przytrzymanie POWER przy włączaniu ma otworzyć menu startowe i wymusić DisplayPort. W trybie USB4 obraz może nie działać, zanim wystartuje system.
 

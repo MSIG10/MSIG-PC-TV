@@ -62,10 +62,11 @@ Wszystko jest skupione w środkowo-dolnej części, w kształcie odwróconej lit
 
 ## Porty
 
-![Panel portów z podpisami: AUX OUT, AUX IN, OPTICAL, dwa USB-C, DP, przyciski, ANT, HDMI 1 eARC, HDMI 2, USB-C DP, USB-A i LAN](obrazy/panel-portow.png)
+![Panel portów z podpisami: AUX OUT, AUX IN, OPTICAL, USB-C, USB-C DP, DP, przyciski, ANT, HDMI 1 eARC, HDMI 2, USB4 eGPU, USB-A i LAN](obrazy/panel-portow.png)
 
 - **Obraz:** 2x HDMI (jedno z eARC), DisplayPort i USB-C DP.
-- **Dane:** 2x USB-C, USB-A i Ethernet.
+- **Dane:** USB-C, USB-A i Ethernet.
+- **Zewnętrzna karta graficzna:** port USB4 eGPU na dok z projektu [MSIG PC-PHONE 01 7"](https://github.com/MSIG10/MSIG-PC-PHONE-01-7). Obraz wraca osobnym przewodem do DP, HDMI albo USB-C DP. Działa tylko z kasetą, która ma USB4, np. z kasetą 2. Nie sprawdzono tego na prototypie. [Jak to podłączyć](dokumentacja/schemat-polaczen.md#zewnętrzna-karta-graficzna-egpu)
 - **Telewizja i dźwięk:** antena DVB-T2, jack 3,5 mm wejście i wyjście, wyjście optyczne.
 - **Bezprzewodowo:** Wi-Fi i Bluetooth na wymiennym module.
 
@@ -117,7 +118,7 @@ Obudowę można już wydrukować na próbę, ale płytki elektroniczne trzeba do
 | Temperatury | Szacunki ręczne, bez pomiaru |
 | Stabilność i noga 34" | Obliczenia z modelu. Najsłabszy kierunek to przewrócenie do tyłu, [szczegóły](dokumentacja/stabilnosc.md). Sprężyny regulowanej nogi nie są dobrane, a zaczepy sprężyny skrętnej nie są narysowane |
 | Blokada złącza | Kaseta ma kształt PCIe x8, ale inne napięcia. Wypusty mają utrudnić włożenie jej do komputera, ale nikt ich nie wypróbował i nie działają w każdym gnieździe. Zwykłej karty PCIe w telewizorze nic nie blokuje |
-| Port eGPU w stacji | Tylko założenie. Nie wiadomo, czy sygnał USB4 przejdzie przez złącze kasety. Płyta kasety 2 musi go dopiero doprowadzić |
+| Porty eGPU w telewizorze i stacji | Tylko założenie. Nie wiadomo, czy sygnał USB4 przejdzie przez złącze kasety. Płyta kasety 2 musi go dopiero doprowadzić |
 | Druk 3D i wytrzymałość | Nic jeszcze nie wydrukowano ani nie obciążono |
 | Oprogramowanie | Instrukcja testu nie była sprawdzona na sprzęcie. Program pilota trzeba napisać |
 | Zakłócenia (EMC) | Niezmierzone |
