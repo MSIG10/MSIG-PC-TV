@@ -27,7 +27,7 @@ Telewizor, który jest komputerem PC. Cały komputer to płaska kaseta z tyłu, 
 | Podświetlenie | MiniLED | MiniLED | MiniLED |
 | Grubość bez nogi | 59 mm | 59 mm | 59 mm |
 | Noga | Regulacja wysokości i odchyłu | Dwie stałe nóżki | Dwie stałe nóżki |
-| Masa z nogą, szacunek | 16,6 kg | 25,5 kg | 32,1 kg |
+| Masa z nogą, szacunek | 16,5 kg | 25,4 kg | 32,0 kg |
 | Zasilacz | 24 V, 350 W | 24 V, 500 W | 24 V, 500 W |
 | Montaż na ścianie | VESA 100 x 100 | VESA 300 x 200 | VESA 300 x 200 |
 
@@ -60,15 +60,15 @@ Szczegóły są w [specyfikacji](dokumentacja/specyfikacja.md), a ceny na [liśc
 
 ![Tył modeli 34 i 55 cali ze stojakiem oraz po zdjęciu stojaka i pokrywy](obrazy/tyl-i-wnetrze.png)
 
-Wszystko jest skupione w środkowo-dolnej części, w kształcie odwróconej litery T. Płytka z portami, głośniki, gniazdo 230 V i zasilacz czuwania są identyczne we wszystkich rozmiarach. Pomarańczowa linia to podświetlenie ściany (ambient light). Przyciski głośniej, ciszej i źródło są z tyłu w prawym dolnym rogu, patrząc od przodu.
+Wszystko jest skupione w środkowo-dolnej części, w kształcie odwróconej litery T. Płytka z portami, głośniki, gniazdo 230 V i zasilacz czuwania są identyczne we wszystkich rozmiarach. Pomarańczowa linia to podświetlenie ściany (ambient light). Przyciski głośniej, ciszej, źródło i power są z tyłu w prawym dolnym rogu, patrząc od przodu.
 
 ## Porty
 
-![Panel portów z podpisami: AUX OUT, AUX IN, OPTICAL, USB-C, USB-C DP, DP, ANT, HDMI 1 eARC, HDMI 2, USB-C, USB-A i LAN](obrazy/panel-portow.png)
+![Panel portów z podpisami: AUX OUT, AUX IN, OPTICAL, 5G, DP 2, DP 1, ANT, HDMI 1 eARC, HDMI 2, 5G, 5G i LAN](obrazy/panel-portow.png)
 
-- **Obraz:** 2x HDMI (jedno z eARC), DisplayPort i USB-C DP.
-- **Dane:** 2x USB-C, USB-A i Ethernet.
-- **Zewnętrzna karta graficzna:** port eGPU (USB-C, USB4) jest na samej kasecie 2, na dok z projektu [MSIG PC-PHONE 01 7"](https://github.com/MSIG10/MSIG-PC-PHONE-01-7). Obraz wraca osobnym przewodem do DP, HDMI albo USB-C DP. Kaseta 1 nie ma tego portu. Sygnału USB4 jeszcze nie zasymulowano ani nie zmierzono. [Jak to podłączyć](dokumentacja/schemat-polaczen.md#zewnętrzna-karta-graficzna-egpu)
+- **Obraz:** 2x HDMI (jedno z eARC), DisplayPort (podpis „DP 1”) i USB-C z obrazem („DP 2”).
+- **Dane:** 2x USB-C i USB-A, wszystkie z podpisem „5G”, czyli do 5 Gb/s, oraz Ethernet.
+- **Zewnętrzna karta graficzna:** port „40G eGPU” (USB-C, USB4) jest na samej kasecie 2, na dok z projektu [MSIG PC-PHONE 01 7"](https://github.com/MSIG10/MSIG-PC-PHONE-01-7). Obraz wraca osobnym przewodem do DP, HDMI albo USB-C DP. Kaseta 1 nie ma tego portu. Sygnału USB4 jeszcze nie zasymulowano ani nie zmierzono. [Jak to podłączyć](dokumentacja/schemat-polaczen.md#zewnętrzna-karta-graficzna-egpu)
 - **Telewizja i dźwięk:** antena DVB-T2, jack 3,5 mm wejście i wyjście, wyjście optyczne.
 - **Bezprzewodowo:** Wi-Fi i Bluetooth na wymiennym module.
 
@@ -82,7 +82,7 @@ Pilot Bluetooth ma działać też jako myszka: kursor idzie za ruchem dłoni. Pr
 
 ![Stacja mini PC z kasetą 1, z kasetą 2 i od tyłu](obrazy/stacja-mini-pc.png)
 
-Mała stacja (171 x 75 x 138 mm) z drukowaną obudową na stalowej podstawie. Ma DisplayPort, HDMI, USB-C i USB-A na dane, Ethernet, jack oraz w standardzie Wi-Fi i Bluetooth. Zasila ją osobne gniazdo USB-C.
+Mała stacja (171 x 75 x 128 mm) z drukowaną obudową na stalowej podstawie. Ma DisplayPort, HDMI, USB-C i USB-A na dane, Ethernet, jack oraz w standardzie Wi-Fi i Bluetooth. Zasila ją osobne gniazdo USB-C.
 
 Stacja jest jedna dla wszystkich zgodnych kaset, także przyszłych. Zewnętrzną kartę graficzną podłącza się do portu eGPU na kasecie 2, tak samo jak w telewizorze. Nie sprawdzono tego na prototypie.
 
@@ -104,7 +104,7 @@ Obudowę można już wydrukować na próbę, ale płytki elektroniczne trzeba do
 | [dokumentacja/naprawa.md](dokumentacja/naprawa.md) | Instrukcja naprawy |
 | [dokumentacja/stabilnosc.md](dokumentacja/stabilnosc.md) | Masy, przewrócenie i montaż na ścianie |
 | [dokumentacja/tani-test.md](dokumentacja/tani-test.md) | Test systemu i telewizji na gotowym mini PC |
-| [standard-kasety](standard-kasety/README.md) | Otwarty standard kasety, wersja robocza 0.4 |
+| [standard-kasety](standard-kasety/README.md) | Otwarty standard kasety, wersja robocza 0.5 |
 | [model-3d](model-3d/README.md) | Pliki STEP telewizorów, kaset i pilota |
 | [stacja-mini-pc](stacja-mini-pc/README.md) | Model, pliki do druku i składanie stacji |
 | [druk-probny](druk-probny/README.md) | Pliki STL obudowy przycisków i pilota do przymiarki |

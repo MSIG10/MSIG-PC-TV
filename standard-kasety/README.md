@@ -1,12 +1,12 @@
 # Otwarty standard kasety MSIG PC-TV
 
-Wersja robocza 0.4 z 2 stycznia 2027.
+Wersja robocza 0.5 z 2 stycznia 2027.
 
-Ten standard opisuje, jak zbudować kasetę, czyli wymienny komputer, który pasuje do telewizorów MSIG PC-TV 34", 55" i 65". Ma działać też ze [stacją](../stacja-mini-pc/README.md), w której kaseta staje się mini PC. To wersja robocza 0.4: projekt jest konceptem i nie ma jeszcze prototypu.
+Ten standard opisuje, jak zbudować kasetę, czyli wymienny komputer, który pasuje do telewizorów MSIG PC-TV 34", 55" i 65". Ma działać też ze [stacją](../stacja-mini-pc/README.md), w której kaseta staje się mini PC. To wersja robocza 0.5: projekt jest konceptem i nie ma jeszcze prototypu.
 
 ## Stan i zasady
 
-Wersja 0.4 nadaje się do projektowania i dyskusji, ale nie do zamawiania płytek. Żadna wartość nie została zmierzona na gotowym urządzeniu.
+Wersja 0.5 nadaje się do projektowania i dyskusji, ale nie do zamawiania płytek. Żadna wartość nie została zmierzona na gotowym urządzeniu.
 
 - **Musi:** bez tego kaseta nie jest zgodna.
 - **Powinna:** zalecenie, od którego można odejść z ważnego powodu.
@@ -204,7 +204,7 @@ Kaseta z USB4 może mieć własny port USB-C dla zewnętrznej karty graficznej (
 
 > ⚠️ Tego portu nikt jeszcze nie symulował ani nie mierzył. To propozycja, a nie potwierdzona funkcja.
 
-- **Miejsce:** na wolnym końcu kasety, po przeciwnej stronie niż złącze. Środek gniazda jest w punkcie X = 132, Y = +36,5, Z = 9,2 mm.
+- **Miejsce:** na dole wolnego końca kasety, po przeciwnej stronie niż złącze. Środek gniazda jest w punkcie X = 132, Y = −36,5, Z = 9,2 mm. Podpis na kasecie to prędkość i przeznaczenie, np. „40G eGPU”.
 - **Wolna przestrzeń:** telewizor i stacja muszą zostawić przed portem miejsce 13 x 7 mm na długości co najmniej 55 mm, na wtyczkę i zgięcie przewodu.
 - **Obraz:** wraca z karty graficznej osobnym przewodem do telewizora albo monitora. Złącze kasety cały czas pracuje w trybie DisplayPort.
 - **Zasilanie:** eGPU ma własny zasilacz. Prąd, który port oddaje na zewnątrz, wlicza się do klasy mocy kasety.
@@ -268,11 +268,11 @@ Pamięć jest zasilana z 5 V czuwania przez stabilizator 3,3 V na płycie kasety
 Przykład dla kasety 1: klasa 1, 15 W, 9 W pracy ciągłej, wysokość 29 mm. Pominięte bajty to zera.
 
 ```
-00: 4D 50 54 56 00 04 01 00 96 00 5A 00 7F 00 14 04
+00: 4D 50 54 56 00 05 01 00 96 00 5A 00 7F 00 14 04
 10: E8 03 1D 00 00 00 00 00 00 00 00 00 00 00 00 00
 20: 4D 53 49 47 00 00 00 00 00 00 00 00 00 00 00 00
 30: 4B 61 73 65 74 61 20 31 00 00 00 00 00 00 00 00
-70: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 36 1F
+70: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 3B E5
 ```
 
 ## Wersjonowanie
@@ -298,6 +298,7 @@ Wersja ma dwie liczby, np. 1.2. Pierwsza zmienia się, gdy stare kasety przestaj
 | 0.2 | 1 stycznia 2027 | Poprawka opisu: z trybu USB4 korzysta też telewizor. Wymagania dla kaset bez zmian |
 | 0.3 | 2 stycznia 2027 | Mniejsza kaseta: korpus 120 x 110 mm zamiast 160 x 120 mm, nowe położenie śrub i zaczepu. Chłodzenie półpasywne jako wartość 2 w bajcie 0x07. Kasety 0.2 nie pasują |
 | 0.4 | 2 stycznia 2027 | Port USB4 na samej kasecie. Znika tryb USB4 na złączu, a styk B42 wraca do rezerwy. Wymiary bez zmian, doszło miejsce na port |
+| 0.5 | 2 stycznia 2027 | Port USB4 przechodzi na dolny koniec tej samej krawędzi: Y = −36,5 zamiast +36,5 mm. Reszta wymiarów bez zmian |
 
 ## Lista kontrolna zgodności
 

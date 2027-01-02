@@ -12,22 +12,22 @@ Stara kaseta po wymianie nie musi trafić do szuflady. W stacji ma działać dal
 
 Można wydrukować obudowę i sprawdzić kształt, śruby oraz dostęp do portów. Stacja jeszcze nie zadziała jako komputer, bo płytki z portami i kasety istnieją tylko jako modele 3D.
 
-- **Sprawdzone w modelu:** obie kasety 120 x 110 mm wsuwają się bez kolizji, a płytka wychodzi prosto do tyłu. Stare pliki dla kasety 160 x 120 mm już nie pasują.
+- **Sprawdzone w modelu:** obie kasety 120 x 110 mm wsuwają się bez kolizji, a płytka wychodzi prosto do tyłu. Góra stacji jest równo z kasetą, a całość ma 128 mm wysokości. Starszych wydruków nie mieszaj z nowymi.
 - **Niesprawdzone:** wydruk, wytrzymałość, temperatura płytki, elektronika i bezpieczeństwo zasilania.
-- **Stabilność według obliczeń:** stację przewróci siła ok. 2,2 N (ok. 220 g) przyłożona na samej górze.
+- **Stabilność według obliczeń:** stację przewróci siła ok. 2,4 N (ok. 240 g) przyłożona na samej górze.
 
 ## Porty
 
 | Opis na obudowie | Port | Miejsce |
 | --- | --- | --- |
-| USB-C | USB-C na dane | Przód |
+| 5G | USB-C na dane, do 5 Gb/s | Przód |
 | AUDIO | Jack 3,5 mm | Przód |
 | POWER | Włącznik, pod nim dioda | Przód |
-| USB-A | USB-A | Za kasetą |
+| 5G | USB-A, do 5 Gb/s | Za kasetą |
 | HDMI | HDMI, wyjście obrazu | Za kasetą |
 | DP | DisplayPort, wyjście obrazu | Za kasetą |
 | LAN | Ethernet | Za kasetą |
-| DC IN | USB-C, tylko zasilanie 20 V, od 65 W | Za kasetą |
+| 20 V | USB-C, tylko zasilanie, od 65 W | Za kasetą |
 
 Stacja ma w standardzie Wi-Fi i Bluetooth na wymiennej karcie M.2 2230. Ethernet ma działać niezależnie od tej karty.
 
@@ -44,14 +44,14 @@ MST musi obsługiwać także komputer w kasecie. Trzeba to sprawdzić na prawdzi
 
 ### Zewnętrzna karta graficzna (eGPU)
 
-Stacja nie ma własnego portu eGPU. Port USB-C (USB4) z podpisem „eGPU” jest na kasecie 2, na jej lewym końcu, nad wspornikiem. Ma działać tak samo w stacji i w telewizorze.
+Stacja nie ma własnego portu eGPU. Port USB-C (USB4) z podpisem „40G eGPU” jest na kasecie 2, na dole jej lewego końca. Ma działać tak samo w stacji i w telewizorze.
 
 - **Kaseta 1, Intel N100:** nie ma tego portu, bo [Intel podaje](https://www.intel.com/content/www/us/en/products/sku/231803/specifications.html) tylko USB 2.0 i 3.2.
 - **Kaseta 2, Ryzen 5 7640U:** [procesor ma USB4](https://www.notebookcheck.net/AMD-Ryzen-5-7640U-Processor-Benchmarks-and-Specs.716513.0.html), a użytkownicy laptopów z tej serii [podłączają eGPU](https://community.frame.work/t/egpu-with-amd-processor/36535).
 - **Zasilanie:** eGPU musi mieć własną obudowę i zasilacz. Stacja jej nie zasila.
 - **Menu startowe:** przytrzymanie POWER przy włączaniu ma otworzyć menu startowe.
 
-Sygnał USB4 na płycie kasety nie jest jeszcze zasymulowany ani zmierzony. Do tego czasu nie wiadomo, czy eGPU zadziała. Szczegóły są w [otwartym standardzie kasety](../standard-kasety/README.md#opcjonalny-port-usb4-na-kasecie), wersja 0.4.
+Sygnał USB4 na płycie kasety nie jest jeszcze zasymulowany ani zmierzony. Do tego czasu nie wiadomo, czy eGPU zadziała. Szczegóły są w [otwartym standardzie kasety](../standard-kasety/README.md#opcjonalny-port-usb4-na-kasecie), wersja 0.5.
 
 ## Części jednej stacji
 

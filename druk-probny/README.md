@@ -4,7 +4,7 @@ Pliki STL w milimetrach do sprawdzenia kształtu i przymiarki. Nikt ich jeszcze 
 
 | Plik | Do czego służy |
 | --- | --- |
-| [obudowa-przyciskow.stl](obudowa-przyciskow.stl) | Mała obudowa przycisków z tyłu modeli 55" i 65". W 34" przyciski są w pokrywie serwisowej |
+| [obudowa-przyciskow.stl](obudowa-przyciskow.stl) | Mała obudowa czterech przycisków (głośniej, ciszej, źródło, power) z tyłu modeli 55" i 65". W 34" przyciski są w pokrywie serwisowej |
 | [pilot-ksztalt.stl](pilot-ksztalt.stl) | Pełna bryła pilota do sprawdzenia, jak leży w dłoni. Nie ma w niej miejsca na elektronikę |
 
 - **Ustawienie:** części są w położeniu z modelu. Przed drukiem obróć je w programie do cięcia i dodaj podpory, jeśli są potrzebne.

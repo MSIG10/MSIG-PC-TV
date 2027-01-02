@@ -63,7 +63,7 @@ Model 34" ma nogę z regulacją wysokości i odchyłu. Wersje 55" i 65" mają dw
 | --- | --- |
 | Wysokość | 120 mm zakresu, po 60 mm w górę i w dół |
 | Odchył | 15° do tyłu, 3° do przodu |
-| Masa telewizora z nogą | ok. 16,6 kg |
+| Masa telewizora z nogą | ok. 16,5 kg |
 | Podstawa | stal, 320 x 242 x 8 mm |
 | Siła u góry, która przewraca do tyłu | ok. 27 N, w najwyższej pozycji i przy odchyle 15° |
 
@@ -87,24 +87,24 @@ Na wersji 34" zwykły program TV 16:9 ma czarne pasy po bokach i wielkość ok. 
 
 ## Porty na stałej płytce
 
-Porty są z boku telewizora i służą obu kasetom. Wszystkie opisy biegną pionowo i stoją po tej samej stronie gniazda, od tyłu telewizora. Pozostałe podpisy to USB-A, LAN, ANT, OPTICAL oraz AUX z dopiskami IN i OUT. Wszystkie wtyczki mieszczą się naraz przy założonych rozmiarach: HDMI 21 x 12 mm, DisplayPort 21 x 11 mm z zatrzaskiem, USB-C 12,4 x 6,5 mm, antenowa 15 mm średnicy, także kątowa skierowana do tyłu. Grubsze przejściówki mogą zasłonić sąsiedni port.
+Porty są z boku telewizora i służą obu kasetom. Wszystkie opisy biegną pionowo i stoją po tej samej stronie gniazda, od tyłu telewizora. Przy portach USB na dane jest prędkość, tak jak w [MSIG nanoPC](https://github.com/MSIG10/MSIG-nanoPC), a wejścia DisplayPort mają numery. Pozostałe podpisy to LAN, ANT, OPTICAL oraz AUX z dopiskami IN i OUT. Wszystkie wtyczki mieszczą się naraz przy założonych rozmiarach: HDMI 21 x 12 mm, DisplayPort 21 x 11 mm z zatrzaskiem, USB-C 12,4 x 6,5 mm, antenowa 15 mm średnicy, także kątowa skierowana do tyłu. Grubsze przejściówki mogą zasłonić sąsiedni port.
 
-**Przyciski ręcznego sterowania** są z tyłu w prawym dolnym rogu, patrząc na ekran od przodu. Od góry: głośniej, ciszej, wybór źródła. Patrzą w bok, więc prawa ręka ma trafiać na nie po sięgnięciu za krawędź. To ten sam moduł we wszystkich rozmiarach, połączony z płytką cienkim przewodem. W 34" siedzi w pokrywie serwisowej, a w 55" i 65" w małej obudowie na dwóch śrubach M3.
+**Przyciski ręcznego sterowania** są z tyłu w prawym dolnym rogu, patrząc na ekran od przodu. Od góry: głośniej, ciszej, wybór źródła i niżej, w większym odstępie, power. Patrzą w bok, więc prawa ręka ma trafiać na nie po sięgnięciu za krawędź. To ten sam moduł we wszystkich rozmiarach, połączony z płytką cienkim przewodem. W 34" siedzi w pokrywie serwisowej, a w 55" i 65" w małej obudowie na dwóch śrubach M3.
 
-**Port eGPU** jest na kasecie 2, na jej wolnym końcu. Telewizor nie ma już osobnego portu USB4.
+**Port eGPU** jest na kasecie 2, na dole jej wolnego końca. Telewizor nie ma już osobnego portu USB4.
 
-![Port eGPU na kasecie 2 w telewizorze 34 cale i w stacji, oraz przyciski w rogu modelu 55 cali](../obrazy/egpu-i-przyciski.png)
+![Port 40G eGPU na dole kasety 2, stacja równa z kasetą, cztery przyciski i nowe opisy portów](../obrazy/egpu-i-przyciski.png)
 
 *Obraz z modelu 3D. Rozmiary wtyczek to założenia.*
 
 | Port | Liczba | Uwagi |
 | --- | --- | --- |
 | HDMI, wejście | 2 | Mają działać bez kasety. Dolne ma eARC do soundbara, podpis „HDMI 1 eARC”, górne „HDMI 2” |
-| USB-C z obrazem, wejście, podpis „USB-C DP” | 1 | Ma działać bez kasety |
-| DisplayPort 1.4, wejście, podpis „DP” | 1 | Dla mocnego zewnętrznego PC, bez przejściówki. Ma działać bez kasety. Odświeżanie zależy od matrycy i skalera |
-| USB-A | 1 | Starsze pendrive’y i klawiatury |
-| USB4 do zewnętrznej karty graficznej, podpis „eGPU”, na kasecie 2 | 1 | Ma działać tak samo w telewizorze i w stacji mini PC. Kaseta 1 nie ma tego portu. Obraz z karty wraca osobnym przewodem do DP, HDMI albo USB-C DP |
-| USB-C na dane, podpis „USB-C” | 2 | Pendrive, dysk, klawiatura, instalacja systemu |
+| USB-C z obrazem, wejście, podpis „DP 2” | 1 | Ma działać bez kasety |
+| DisplayPort 1.4, wejście, podpis „DP 1” | 1 | Dla mocnego zewnętrznego PC, bez przejściówki. Ma działać bez kasety. Odświeżanie zależy od matrycy i skalera |
+| USB-A, podpis „5G” | 1 | Starsze pendrive’y i klawiatury |
+| USB4 do zewnętrznej karty graficznej, podpis „40G eGPU”, na kasecie 2 | 1 | Ma działać tak samo w telewizorze i w stacji mini PC. Kaseta 1 nie ma tego portu. Obraz z karty wraca osobnym przewodem do DP, HDMI albo USB-C DP |
+| USB-C na dane, podpis „5G” | 2 | Pendrive, dysk, klawiatura, instalacja systemu |
 | Ethernet | 1 |  |
 | Antena | 1 | DVB-T2 |
 | Jack 3,5 mm, wyjście | 1 | Słuchawki lub głośniki, zielony |
@@ -164,7 +164,7 @@ Przy małym obciążeniu ciepło oddaje sam radiator, a wentylator stoi. Rusza d
 
 Obie kasety mają zwykłe UEFI, więc system instaluje się z pendrive’a tak jak na komputerze.
 
-1. Włóż pendrive z instalatorem do portu USB-A albo USB-C z samym podpisem „USB-C” i podłącz klawiaturę USB.
+1. Włóż pendrive z instalatorem do dowolnego portu z podpisem „5G” i podłącz klawiaturę USB.
 2. Przytrzymaj przycisk „Źródło” z tyłu telewizora, w prawym dolnym rogu, i włącz go. To propozycja skrótu do menu startowego.
 3. Wybierz pendrive i zainstaluj system na dysku NVMe w kasecie.
 

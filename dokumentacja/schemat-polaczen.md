@@ -39,12 +39,12 @@ flowchart LR
   AU --- GL["Głośniki, 2x jack 3,5 mm, wyjście optyczne"]
   HUB --- UB["2x USB-C, 1x USB-A, tuner, Bluetooth"]
   NET --- LAN["Gniazdo Ethernet, antena Wi-Fi"]
-  MCU --- PI["Pilot, przyciski, włącznik, ambient light"]
+  MCU --- PI["Pilot, przyciski z power, ambient light"]
 ```
 
 HDMI, DP i USB-C DP nie przechodzą przez kasetę, dlatego mają działać bez niej.
 
-- **Obraz:** skaler wybiera HDMI, DisplayPort, USB-C DP albo kasetę i wysyła obraz na ekran. Gniazdo DisplayPort idzie prosto do skalera. USB-C DP i kaseta dzielą drugie wejście DisplayPort skalera przez przełącznik.
+- **Obraz:** skaler wybiera HDMI, DisplayPort, USB-C DP albo kasetę i wysyła obraz na ekran. Gniazdo DisplayPort idzie prosto do skalera. USB-C DP i kaseta dzielą drugie wejście DisplayPort skalera przez przełącznik. Na obudowie DisplayPort ma podpis „DP 1”, a USB-C DP „DP 2”.
 - **Port eGPU:** jest na samej kasecie 2 i idzie prosto z jej płyty. Nie przechodzi przez złącze ani przez stałą płytkę, więc telewizor nie potrzebuje kontrolera USB4.
 - **Dźwięk:** idzie razem z obrazem do skalera, a z niego do głośników, jacka, wyjścia optycznego i soundbara na HDMI eARC.
 - **Pilot:** łączy się ze sterownikiem na stałej płytce, a nie z komputerem. Dzięki temu może włączyć telewizor z czuwania. Komputer widzi go jako klawiaturę i mysz USB, także w UEFI.
@@ -80,12 +80,12 @@ flowchart LR
 
 Dok eGPU podłącza się dwoma przewodami. Obraz wraca osobnym przewodem, więc gotowe klatki nie zajmują łącza USB4.
 
-1. Port „eGPU” na kasecie 2 łączy się z dokiem przewodem USB-C 40 Gb/s. Tędy idą dane.
+1. Port „40G eGPU” na kasecie 2 łączy się z dokiem przewodem USB-C 40 Gb/s. Tędy idą dane.
 2. Wyjście karty w doku łączy się z wejściem DisplayPort, HDMI albo USB-C DP w telewizorze. Tędy wraca obraz.
 
 Ma do tego pasować skrzynka eGPU z projektu [MSIG PC-PHONE 01 7"](https://github.com/MSIG10/MSIG-PC-PHONE-01-7). Ma własny zasilacz, więc telewizor jej nie zasila.
 
-| Kaseta | Port „eGPU” na kasecie |
+| Kaseta | Port „40G eGPU” na kasecie |
 | --- | --- |
 | Kaseta 1, Intel N100 | Brak portu, bo procesor nie ma USB4 |
 | Kaseta 2, Ryzen 5 7640U | Dane do eGPU, do 40 Gb/s |
@@ -135,7 +135,7 @@ Puste gniazdo ma być bez napięcia 24 V. Sterownik podaje je dopiero po rozpozn
 
 **Włączanie telewizora**
 
-1. W czuwaniu działa tylko sterownik na 5 V. Czeka na pilota albo włącznik, a potem włącza przekaźnikiem główny zasilacz.
+1. W czuwaniu działa tylko sterownik na 5 V. Czeka na pilota albo przycisk power z tyłu, a potem włącza przekaźnikiem główny zasilacz.
 2. Sprawdza oba styki wykrywania, na dwóch końcach złącza. Dzięki temu krzywo wsunięta kaseta nie dostanie zasilania.
 3. Odczytuje z pamięci kasety jej typ i limit mocy: 15 W albo 45 W.
 4. Włącza 24 V przez wyłącznik elektroniczny z tym limitem.

@@ -6,13 +6,13 @@ Stan na 2 stycznia 2027.
 
 | | 34" | 55" | 65" |
 | --- | --- | --- | --- |
-| Masa z nogą i jedną kasetą, ok. | 16,6 kg | 25,5 kg | 32,1 kg |
+| Masa z nogą i jedną kasetą, ok. | 16,5 kg | 25,4 kg | 32,0 kg |
 | Stopa | płyta stalowa 320 x 242 x 8 mm | 2 stopy po 356 mm | 2 stopy po 397 mm |
 | Wystaje za telewizor | 63 mm | 103 mm | 113 mm |
 | Kąt przewrócenia, tył / przód | 20 / 27° | 22 / 31° | 21 / 31° |
 | Siła u góry, tył / przód | 27 / 38 N | 45 / 66 N | 52 / 81 N |
 
-Liczby policzono przed zmniejszeniem kaset 2 stycznia 2027. Kaseta 1 jest teraz lżejsza o ok. 0,08 kg, więc różnica powinna być mała.
+Masy są aktualne. Kąty i siły policzono przed zmniejszeniem kaset 2 stycznia 2027. Telewizor jest teraz lżejszy o ok. 0,1 kg, więc różnica powinna być mała.
 
 Dla 34" podano najgorsze ustawienie regulowanej nogi: ekran najwyżej, do tyłu przy odchyle 15°. Z ekranem pionowo pośrodku wartości do tyłu to ok. 25° i 31 N.
 
