@@ -1,6 +1,6 @@
 # Stabilność i mocowanie
 
-Stan na 31 grudnia 2026.
+Stan na 2 stycznia 2027.
 
 > ⚠️ To obliczenia na podstawie modelu 3D, a nie próby. Przed użyciem prawdziwego telewizora stabilność musi sprawdzić laboratorium.
 
@@ -11,6 +11,8 @@ Stan na 31 grudnia 2026.
 | Wystaje za telewizor | 63 mm | 103 mm | 113 mm |
 | Kąt przewrócenia, tył / przód | 20 / 27° | 22 / 31° | 21 / 31° |
 | Siła u góry, tył / przód | 27 / 38 N | 45 / 66 N | 52 / 81 N |
+
+Liczby policzono przed zmniejszeniem kaset 2 stycznia 2027. Kaseta 1 jest teraz lżejsza o ok. 0,08 kg, więc różnica powinna być mała.
 
 Dla 34" podano najgorsze ustawienie regulowanej nogi: ekran najwyżej, do tyłu przy odchyle 15°. Z ekranem pionowo pośrodku wartości do tyłu to ok. 25° i 31 N.
 

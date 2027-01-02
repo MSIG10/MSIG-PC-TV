@@ -41,14 +41,16 @@ Ekran podnosi się i opuszcza w zakresie 120 mm, odchyla o 15° do tyłu i 3° d
 
 ## Dwie kasety
 
-![Kaseta 1 z aluminiowym radiatorem i kaseta 2 z kratką wentylatora](obrazy/kasety.png)
+![Kaseta 1 z aluminiowym radiatorem i kaseta 2 z osłoną w plaster miodu, po prawej jej koniec z portem eGPU](obrazy/kasety.png)
 
 | | Kaseta 1: telewizor | Kaseta 2: lekkie granie i praca |
 | --- | --- | --- |
 | Procesor | Intel N100, 4 rdzenie | AMD Ryzen 5 7640U, 6 rdzeni |
 | RAM | 4 GB DDR4 SODIMM | 2x 8 GB DDR5 SODIMM |
 | Dysk NVMe | 128 GB, wymienny | 512 GB, wymienny |
-| Chłodzenie | Bez wentylatora | Wentylator |
+| Wymiary bez zaczepu i złącza | 120 x 110 x 29 mm | 120 x 110 x 29 mm |
+| Chłodzenie | Bez wentylatora | Półpasywne: wentylator ma stać przy małym obciążeniu |
+| Port eGPU (USB4) | Nie | Tak |
 | System | Fedora 45, Plasma Bigscreen | Plasma Bigscreen i Plasma Desktop |
 | Cena części w sklepach, szacunek | ok. 1490 zł | ok. 3200 zł |
 
@@ -58,15 +60,15 @@ Szczegóły są w [specyfikacji](dokumentacja/specyfikacja.md), a ceny na [liśc
 
 ![Tył modeli 34 i 55 cali ze stojakiem oraz po zdjęciu stojaka i pokrywy](obrazy/tyl-i-wnetrze.png)
 
-Wszystko jest skupione w środkowo-dolnej części, w kształcie odwróconej litery T. Płytka z portami, głośniki, gniazdo 230 V i zasilacz czuwania są identyczne we wszystkich rozmiarach. Pomarańczowa linia to podświetlenie ściany (ambient light).
+Wszystko jest skupione w środkowo-dolnej części, w kształcie odwróconej litery T. Płytka z portami, głośniki, gniazdo 230 V i zasilacz czuwania są identyczne we wszystkich rozmiarach. Pomarańczowa linia to podświetlenie ściany (ambient light). Przyciski głośniej, ciszej i źródło są z tyłu w prawym dolnym rogu, patrząc od przodu.
 
 ## Porty
 
-![Panel portów z podpisami: AUX OUT, AUX IN, OPTICAL, USB-C, USB-C DP, DP, przyciski, ANT, HDMI 1 eARC, HDMI 2, USB4 eGPU, USB-A i LAN](obrazy/panel-portow.png)
+![Panel portów z podpisami: AUX OUT, AUX IN, OPTICAL, USB-C, USB-C DP, DP, ANT, HDMI 1 eARC, HDMI 2, USB-C, USB-A i LAN](obrazy/panel-portow.png)
 
 - **Obraz:** 2x HDMI (jedno z eARC), DisplayPort i USB-C DP.
-- **Dane:** USB-C, USB-A i Ethernet.
-- **Zewnętrzna karta graficzna:** port USB4 eGPU na dok z projektu [MSIG PC-PHONE 01 7"](https://github.com/MSIG10/MSIG-PC-PHONE-01-7). Obraz wraca osobnym przewodem do DP, HDMI albo USB-C DP. Działa tylko z kasetą, która ma USB4, np. z kasetą 2. Nie sprawdzono tego na prototypie. [Jak to podłączyć](dokumentacja/schemat-polaczen.md#zewnętrzna-karta-graficzna-egpu)
+- **Dane:** 2x USB-C, USB-A i Ethernet.
+- **Zewnętrzna karta graficzna:** port eGPU (USB-C, USB4) jest na samej kasecie 2, na dok z projektu [MSIG PC-PHONE 01 7"](https://github.com/MSIG10/MSIG-PC-PHONE-01-7). Obraz wraca osobnym przewodem do DP, HDMI albo USB-C DP. Kaseta 1 nie ma tego portu. Sygnału USB4 jeszcze nie zasymulowano ani nie zmierzono. [Jak to podłączyć](dokumentacja/schemat-polaczen.md#zewnętrzna-karta-graficzna-egpu)
 - **Telewizja i dźwięk:** antena DVB-T2, jack 3,5 mm wejście i wyjście, wyjście optyczne.
 - **Bezprzewodowo:** Wi-Fi i Bluetooth na wymiennym module.
 
@@ -78,11 +80,11 @@ Pilot Bluetooth ma działać też jako myszka: kursor idzie za ruchem dłoni. Pr
 
 ## Stara kaseta jako mini PC
 
-![Stacja mini PC z kasetą, z czterech stron](obrazy/stacja-mini-pc.png)
+![Stacja mini PC z kasetą 1, z kasetą 2 i od tyłu](obrazy/stacja-mini-pc.png)
 
-Mała stacja z drukowaną obudową na stalowej podstawie. Ma DisplayPort, HDMI, USB-C i USB-A na dane, Ethernet, jack oraz w standardzie Wi-Fi i Bluetooth. Zasila ją osobne gniazdo USB-C.
+Mała stacja (171 x 75 x 138 mm) z drukowaną obudową na stalowej podstawie. Ma DisplayPort, HDMI, USB-C i USB-A na dane, Ethernet, jack oraz w standardzie Wi-Fi i Bluetooth. Zasila ją osobne gniazdo USB-C.
 
-Stacja jest jedna dla wszystkich zgodnych kaset, także przyszłych. Port eGPU (USB-C, USB4) do zewnętrznej karty graficznej jest w niej zawsze, a przy kasecie bez USB4, np. kasecie 1, jest nieaktywny. Nie sprawdzono tego na prototypie.
+Stacja jest jedna dla wszystkich zgodnych kaset, także przyszłych. Zewnętrzną kartę graficzną podłącza się do portu eGPU na kasecie 2, tak samo jak w telewizorze. Nie sprawdzono tego na prototypie.
 
 Obudowę można już wydrukować na próbę, ale płytki elektroniczne trzeba dopiero zaprojektować. Pliki i składanie: [stacja-mini-pc](stacja-mini-pc/README.md).
 
@@ -102,10 +104,10 @@ Obudowę można już wydrukować na próbę, ale płytki elektroniczne trzeba do
 | [dokumentacja/naprawa.md](dokumentacja/naprawa.md) | Instrukcja naprawy |
 | [dokumentacja/stabilnosc.md](dokumentacja/stabilnosc.md) | Masy, przewrócenie i montaż na ścianie |
 | [dokumentacja/tani-test.md](dokumentacja/tani-test.md) | Test systemu i telewizji na gotowym mini PC |
-| [standard-kasety](standard-kasety/README.md) | Otwarty standard kasety, wersja robocza 0.2 |
+| [standard-kasety](standard-kasety/README.md) | Otwarty standard kasety, wersja robocza 0.4 |
 | [model-3d](model-3d/README.md) | Pliki STEP telewizorów, kaset i pilota |
 | [stacja-mini-pc](stacja-mini-pc/README.md) | Model, pliki do druku i składanie stacji |
-| [druk-probny](druk-probny/README.md) | Pliki STL kasety i pilota do przymiarki |
+| [druk-probny](druk-probny/README.md) | Pliki STL obudowy przycisków i pilota do przymiarki |
 | [kod-qr](kod-qr/README.md) | Naklejka serwisowa z kodem QR |
 
 ## Co nie jest sprawdzone
@@ -118,7 +120,8 @@ Obudowę można już wydrukować na próbę, ale płytki elektroniczne trzeba do
 | Temperatury | Szacunki ręczne, bez pomiaru |
 | Stabilność i noga 34" | Obliczenia z modelu. Najsłabszy kierunek to przewrócenie do tyłu, [szczegóły](dokumentacja/stabilnosc.md). Sprężyny regulowanej nogi nie są dobrane, a zaczepy sprężyny skrętnej nie są narysowane |
 | Blokada złącza | Kaseta ma kształt PCIe x8, ale inne napięcia. Wypusty mają utrudnić włożenie jej do komputera, ale nikt ich nie wypróbował i nie działają w każdym gnieździe. Zwykłej karty PCIe w telewizorze nic nie blokuje |
-| Porty eGPU w telewizorze i stacji | Tylko założenie. Nie wiadomo, czy sygnał USB4 przejdzie przez złącze kasety. Płyta kasety 2 musi go dopiero doprowadzić |
+| Port eGPU na kasecie 2 | Tylko założenie. Sygnału USB4 na płycie kasety nikt nie zasymulował ani nie zmierzył |
+| Mała płyta kasety 2 | Układ na 112 x 105 mm jest bardzo ciasny i musi go potwierdzić elektronik |
 | Druk 3D i wytrzymałość | Nic jeszcze nie wydrukowano ani nie obciążono |
 | Oprogramowanie | Instrukcja testu nie była sprawdzona na sprzęcie. Program pilota trzeba napisać |
 | Zakłócenia (EMC) | Niezmierzone |

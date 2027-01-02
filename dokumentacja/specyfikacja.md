@@ -1,6 +1,6 @@
 # Specyfikacja kaset i telewizora
 
-Stan na 1 stycznia 2027.
+Stan na 2 stycznia 2027.
 
 > ⚠️ To koncept bez prototypu. Temperatury, masy i pobór mocy to szacunki, a nie pomiary.
 
@@ -14,26 +14,26 @@ Kaseta 1 dostaje Intel N100: 4 rdzenie, 6 W, bez wentylatora. Kaseta 2 dostaje A
 | Procesor | [Intel N100](https://www.intel.com/content/www/us/en/products/sku/231803/intel-processor-n100-6m-cache-up-to-3-40-ghz/specifications.html), 4 rdzenie | [AMD Ryzen 5 7640U](https://techpowerup.com/cpu-specs/ryzen-5-7640u.c3205), 6 rdzeni, 12 wątków |
 | Moc procesora | 6 W | 15 W |
 | Grafika | Zintegrowana Intel | Radeon 760M |
-| Chłodzenie | Pasywny radiator | Wentylator 11 mm i rurka cieplna |
+| Chłodzenie | Pasywny radiator | Półpasywne: radiator i wentylator 60 x 10 mm, który stoi przy małym obciążeniu |
 | RAM | 1x 4 GB DDR4-3200 SODIMM, do 16 GB | 2x 8 GB DDR5-5600 SODIMM |
 | Dysk NVMe | 128 GB, wymienny po odkręceniu radiatora | 512 GB, wymienny |
 | Domyślny system | Fedora 45, Plasma Bigscreen | Fedora 45, Plasma Bigscreen i Plasma Desktop |
 | Windows 11 | Tak, na minimum RAM. Zalecane 8 GB RAM | Tak |
 
-Obie kasety to płaskie nakładki 160 x 120 mm (bez uszu i zaczepu), grubości ok. 25 i 29 mm. Trzymają je dwie śruby M3 i pasują do tego samego złącza. Porty, tuner, skaler HDMI, Wi-Fi i Bluetooth są na stałej płytce w telewizorze, więc są wspólne.
+Obie kasety to płaskie nakładki 120 x 110 mm (bez uszu i zaczepu), obie grubości ok. 29 mm. Wcześniej miały 160 x 120 mm, więc zajmują ok. 31% mniej miejsca. Trzymają je dwie śruby M3 i pasują do tego samego złącza. Porty, tuner, skaler HDMI, Wi-Fi i Bluetooth są na stałej płytce w telewizorze, więc są wspólne.
 
 ## Budowa nakładki
 
-Nakładka nie ma metalowego pudełka. Składa się z plastikowej tacy, płyty głównej i pokrywy, a jej masa spadła o ok. 40%.
+Nakładka nie ma metalowego pudełka. Składa się z plastikowej tacy, płyty głównej i aluminiowego radiatora. Kaseta 2 ma na wierzchu osłonę z otworami w plaster miodu.
 
 |  | Kaseta 1 | Kaseta 2 |
 | --- | --- | --- |
-| Pokrywa | Aluminiowy radiator, oddaje ciepło wprost do pokoju | Plastik z otworami, pod nią wentylator |
-| Masa z płytą, RAM i SSD | ok. 0,36 kg (było 0,61 kg) | ok. 0,34 kg (było 0,58 kg) |
+| Pokrywa | Aluminiowy radiator, oddaje ciepło wprost do pokoju | Aluminiowa osłona w plaster miodu na 4 śrubach, pod nią radiator i wentylator |
+| Masa z płytą, RAM i SSD | ok. 0,28 kg (było 0,36 kg) | ok. 0,37 kg (było 0,34 kg) |
 
 - **Mocowanie:** śruby zamiast kleju. Ciepło osłabia klej, a RAM, SSD i cała płyta mają pozostać wymienne.
-- **Zakłócenia:** metalowe pudełko było też ekranem. Radiator kasety 1 trzeba połączyć z masą płyty, a kaseta 2 może potrzebować metalizowanej pokrywy. Rozstrzygnie to pomiar EMC.
-- **Dotyk:** radiator jest na wierzchu. Zgrubny szacunek to ok. 48 °C na jego powierzchni w 55" i 65" oraz ok. 52 °C w 34", gdzie stalowa płyta zasłania część radiatora. Założenia: 9 W, 25 °C w pokoju, 16 malowanych lub anodowanych żeber. Trzeba to zmierzyć.
+- **Zakłócenia:** metalowe pudełko było też ekranem. Radiator kasety 1 oraz radiator i osłonę kasety 2 trzeba połączyć z masą płyty. Rozstrzygnie to pomiar EMC.
+- **Dotyk:** radiator jest na wierzchu. Zgrubny szacunek to ok. 51 °C na jego powierzchni w 55" i 65" oraz ok. 55 °C w 34", gdzie stalowa płyta zasłania część radiatora. Założenia: 9 W, 25 °C w pokoju, 12 malowanych lub anodowanych żeber. Trzeba to zmierzyć.
 
 **Blokada:** złącze ma kształt PCIe x8, ale inne napięcia, więc kasety nie wolno wkładać do zwykłego komputera. Płyta główna ma dlatego dwa wypusty 16 mm obok złotej krawędzi, dłuższe od niej o 13 mm. W telewizorze mijają gniazdo bokiem, a w komputerze powinny oprzeć się o płytę, zanim styki dojdą do gniazda. [Gniazdo PCIe TE](https://www.farnell.com/cad/2876352.pdf) ma na rysunku najwyżej 11,25 mm. Blokada nie działa na przedłużaczach PCIe, trzeba też sprawdzić ją na prawdziwej płycie.
 
@@ -87,9 +87,13 @@ Na wersji 34" zwykły program TV 16:9 ma czarne pasy po bokach i wielkość ok. 
 
 ## Porty na stałej płytce
 
-Porty są z boku telewizora i służą obu kasetom. Wszystkie opisy biegną pionowo i stoją po tej samej stronie gniazda, od tyłu telewizora. Pozostałe podpisy to USB-A, LAN, ANT, OPTICAL oraz AUX z dopiskami IN i OUT, a przyciski mają symbole plus, minus i wybór źródła. Wszystkie wtyczki mieszczą się naraz przy założonych rozmiarach: HDMI 21 x 12 mm, DisplayPort 21 x 11 mm z zatrzaskiem, USB-C 12,4 x 6,5 mm, antenowa 15 mm średnicy, także kątowa skierowana do tyłu. Grubsze przejściówki mogą zasłonić sąsiedni port.
+Porty są z boku telewizora i służą obu kasetom. Wszystkie opisy biegną pionowo i stoją po tej samej stronie gniazda, od tyłu telewizora. Pozostałe podpisy to USB-A, LAN, ANT, OPTICAL oraz AUX z dopiskami IN i OUT. Wszystkie wtyczki mieszczą się naraz przy założonych rozmiarach: HDMI 21 x 12 mm, DisplayPort 21 x 11 mm z zatrzaskiem, USB-C 12,4 x 6,5 mm, antenowa 15 mm średnicy, także kątowa skierowana do tyłu. Grubsze przejściówki mogą zasłonić sąsiedni port.
 
-![Tył 34 i 55 cali z portami, po prawej to samo z włożonymi wtyczkami zaznaczonymi na czerwono](../obrazy/wtyczki-i-gniazdo-230v.png)
+**Przyciski ręcznego sterowania** są z tyłu w prawym dolnym rogu, patrząc na ekran od przodu. Od góry: głośniej, ciszej, wybór źródła. Patrzą w bok, więc prawa ręka ma trafiać na nie po sięgnięciu za krawędź. To ten sam moduł we wszystkich rozmiarach, połączony z płytką cienkim przewodem. W 34" siedzi w pokrywie serwisowej, a w 55" i 65" w małej obudowie na dwóch śrubach M3.
+
+**Port eGPU** jest na kasecie 2, na jej wolnym końcu. Telewizor nie ma już osobnego portu USB4.
+
+![Port eGPU na kasecie 2 w telewizorze 34 cale i w stacji, oraz przyciski w rogu modelu 55 cali](../obrazy/egpu-i-przyciski.png)
 
 *Obraz z modelu 3D. Rozmiary wtyczek to założenia.*
 
@@ -99,8 +103,8 @@ Porty są z boku telewizora i służą obu kasetom. Wszystkie opisy biegną pion
 | USB-C z obrazem, wejście, podpis „USB-C DP” | 1 | Ma działać bez kasety |
 | DisplayPort 1.4, wejście, podpis „DP” | 1 | Dla mocnego zewnętrznego PC, bez przejściówki. Ma działać bez kasety. Odświeżanie zależy od matrycy i skalera |
 | USB-A | 1 | Starsze pendrive’y i klawiatury |
-| USB4 do zewnętrznej karty graficznej, podpis „USB4 eGPU” | 1 | Działa z kasetą, która ma USB4, np. z kasetą 2. Z kasetą 1 jest nieaktywny. Obraz z karty wraca osobnym przewodem do DP, HDMI albo USB-C DP |
-| USB-C na dane, podpis „USB-C” | 1 | Pendrive, dysk, klawiatura, instalacja systemu |
+| USB4 do zewnętrznej karty graficznej, podpis „eGPU”, na kasecie 2 | 1 | Ma działać tak samo w telewizorze i w stacji mini PC. Kaseta 1 nie ma tego portu. Obraz z karty wraca osobnym przewodem do DP, HDMI albo USB-C DP |
+| USB-C na dane, podpis „USB-C” | 2 | Pendrive, dysk, klawiatura, instalacja systemu |
 | Ethernet | 1 |  |
 | Antena | 1 | DVB-T2 |
 | Jack 3,5 mm, wyjście | 1 | Słuchawki lub głośniki, zielony |
@@ -117,7 +121,7 @@ Intel N100 wystarcza do telewizji, HDMI i filmów, a pobiera mniej niż nowszy N
 - **TV z anteny:** Polska nadaje w [DVB-T2 z kodekiem HEVC](https://www.gov.pl/web/dvbt2/co-to-jest-dvb-t2). Tuner odbiera sygnał, a obraz dekoduje układ graficzny procesora.
 - **Dźwięk TV:** [przepisy wymagają E-AC-3](https://api.sejm.gov.pl/eli/acts/DU/2019/2125/text.html), więc program TV musi go dekodować.
 - **Filmy z USB:** N100 dekoduje sprzętowo popularne formaty, także AV1.
-- **Temperatura:** wcześniejszy szacunek, jeszcze dla mniejszego radiatora, to ok. 87 °C na procesorze przy 9 W ciepła z całej kasety i ok. 100 °C przy 12 W. Dla obecnego radiatora trzeba to policzyć od nowa i zmierzyć. Limit układu to 105 °C, więc moc kasety trzeba ograniczyć do ok. 9 W. Nie ma jeszcze pomiaru ani symulacji.
+- **Temperatura:** szacunek to ok. 90 °C na procesorze przy 9 W ciepła z całej kasety i ok. 104 °C przy 12 W. Limit układu to 105 °C, więc moc kasety trzeba ograniczyć do ok. 9 W. Nie ma jeszcze pomiaru ani symulacji.
 
 Dysk 128 GB mieści Fedorę z zapasem ponad zalecane 40 GB i ma dwa razy więcej niż minimum Windows 11. Filmy zostają na USB. RAM jest jednym z droższych elementów: [ceny pamięci mocno wzrosły w 2026 r.](https://raspberry.tips/en/raspberrypi-tutorials/mini-pc-comparison-n100-n150-n350), dlatego 4 GB trzyma koszt w dół.
 
@@ -138,12 +142,30 @@ Ryzen 5 7640U ma mocniejszą grafikę niż nowszy Ryzen AI 5 340: [12,5 do 8,7 p
 - **Pamięć:** dwa moduły są potrzebne, bo zintegrowana grafika korzysta z dwóch kanałów RAM.
 - **Praca:** Plasma Desktop i Plasma Bigscreen są w tym samym systemie. Pakiet Plasma Bigscreen ma polecenie [plasma-bigscreen-swap-session](https://github.com/KDE/plasma-bigscreen/blob/master/bin/plasma-bigscreen-swap-session), które według kodu przełącza nakładki bez wylogowania. Trzeba je sprawdzić i połączyć z przyciskiem „TV / DESKTOP”.
 
+### Chłodzenie półpasywne
+
+Przy małym obciążeniu ciepło oddaje sam radiator, a wentylator stoi. Rusza dopiero, gdy radiator osiągnie ok. 55 °C, i wyłącza się przy ok. 48 °C. Progi to propozycja. Pomysł na otwory w plaster miodu i cichą pracę pochodzi z projektu [MSIG nanoPC](https://github.com/MSIG10/MSIG-nanoPC).
+
+| Ciepło z kasety | Radiator w 55" i 65" | Radiator w 34" | Wentylator |
+| --- | --- | --- | --- |
+| 5 W | 46–51 °C | 52–57 °C | Stoi, w 34" może ruszać |
+| 7 W | 53–59 °C | 61–67 °C | Może ruszać, w 34" pracuje |
+| 22 W (procesor 15 W) | 46–52 °C | Nie policzono | Pracuje, procesor ok. 66–73 °C |
+| 32 W (procesor 25 W) | Nie policzono | Nie policzono | Pracuje, procesor ok. 89–93 °C |
+
+- **Skąd liczby:** to ręczne szacunki przy 25 °C w pokoju. Wartości bez nawiewu policzono dla stojącego wentylatora. Trzeba je zmierzyć.
+- **Wersja 34":** stalowa płyta zasłania większość kasety, dlatego wentylator włączy się tam wcześniej.
+- **Limit procesora:** najlepiej 15–20 W ciągłej mocy.
+- **Czyszczenie:** osłona schodzi po odkręceniu 4 śrub M2,5, bez wyjmowania płyty. Najpierw wyłącz telewizor i wyjmij wtyczkę.
+- **Płyta główna:** oba moduły RAM leżą obok siebie, a nie jeden na drugim. Jest ciasno, więc układ musi potwierdzić elektronik.
+- **Sterowanie:** układ wentylatora musi pozwalać na całkowite zatrzymanie. Nie wybrano jeszcze konkretnego modelu.
+
 ## Instalacja systemu z USB
 
 Obie kasety mają zwykłe UEFI, więc system instaluje się z pendrive’a tak jak na komputerze.
 
 1. Włóż pendrive z instalatorem do portu USB-A albo USB-C z samym podpisem „USB-C” i podłącz klawiaturę USB.
-2. Przytrzymaj przycisk „Źródło” z boku telewizora i włącz go. To propozycja skrótu do menu startowego.
+2. Przytrzymaj przycisk „Źródło” z tyłu telewizora, w prawym dolnym rogu, i włącz go. To propozycja skrótu do menu startowego.
 3. Wybierz pendrive i zainstaluj system na dysku NVMe w kasecie.
 
 | Wymaganie [Windows 11](https://learn.microsoft.com/en-us/windows/whats-new/windows-11-requirements) | Kaseta 1 | Kaseta 2 |
@@ -179,4 +201,4 @@ Android TV może być systemem dodatkowym, a Fedora z Plasma Bigscreen zostaje d
 - **Dostępność N100:** układ jest z 2023 r. i Intel nie podaje dla niego wersji do urządzeń wbudowanych. Przed produkcją trzeba potwierdzić dostawy.
 - **Tuner:** konkretny model nie jest wybrany. Musi mieć DVB-T2 oraz sterowniki dla Linuksa i Windows 11.
 - **Licencje kodeków:** przy sprzedaży telewizora z HEVC trzeba sprawdzić opłaty licencyjne.
-- **Płyty główne:** obie są własnym projektem. Jest już [koncepcja połączeń i układ styków](schemat-polaczen.md), ale nie ma pełnego schematu elektrycznego ani oprogramowania UEFI. Płyta kasety 2 ma doprowadzić USB4 procesora do złącza, żeby działał port eGPU w telewizorze i w [stacji mini PC](../stacja-mini-pc/README.md#zewnętrzna-karta-graficzna-egpu).
+- **Płyty główne:** obie są własnym projektem. Jest już [koncepcja połączeń i układ styków](schemat-polaczen.md), ale nie ma pełnego schematu elektrycznego ani oprogramowania UEFI. Na płycie kasety 2 trzeba też doprowadzić USB4 procesora do [portu eGPU](schemat-polaczen.md#zewnętrzna-karta-graficzna-egpu). Sygnał nie jest zasymulowany ani zmierzony.

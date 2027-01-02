@@ -18,7 +18,8 @@ Telewizor ma być prosto naprawialny: same śruby, bez kleju, a pod jedną pokry
 | --- | --- |
 | Cała kaseta | 2 śruby M3 |
 | SSD lub RAM w kasecie 1 | Kaseta, potem jej radiator (4 śruby M2,5 od spodu) |
-| SSD lub RAM w kasecie 2 | Kaseta, potem jej pokrywa (4 śruby M2,5 od spodu) |
+| SSD lub RAM w kasecie 2 | Kaseta, potem jej radiator razem z osłoną (4 śruby M2,5 od spodu) |
+| Kurz w kasecie 2 | Sama osłona w plaster miodu (4 śruby M2,5 na górnej i dolnej krawędzi) |
 | Zasilacz, głośnik | Noga (w 34" po [zablokowaniu sprężyn](#prace-pod-pokrywą)) lub uchwyt ścienny, kaseta, pokrywa |
 | Płytka z portami | Jak wyżej i panel portów (2 śruby M3). W 34" także stalowy uchwyt VESA |
 

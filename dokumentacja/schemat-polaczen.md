@@ -1,10 +1,10 @@
 # Schemat połączeń
 
-Stan na 1 stycznia 2027.
+Stan na 2 stycznia 2027.
 
 > ⚠️ To koncept bez prototypu. Przed zamówieniem płytek elektronik musi przygotować pełny schemat elektryczny.
 
-Kaseta jest samym komputerem. Wszystkie porty, skaler obrazu, dźwięk i zasilanie są na stałej płytce w telewizorze, a łączy je jedno złącze krawędziowe z 98 stykami.
+Kaseta jest samym komputerem. Porty poza eGPU w kasecie 2, skaler obrazu, dźwięk i zasilanie są na stałej płytce w telewizorze, a łączy je jedno złącze krawędziowe z 98 stykami.
 
 ## Schemat blokowy
 
@@ -13,10 +13,10 @@ flowchart LR
   subgraph K["Kaseta (wymienna)"]
     CPU["Procesor N100 lub 7640U<br/>RAM, SSD, UEFI, TPM"]
     ID["Pamięć ID: typ kasety"]
+    EG["Port eGPU, USB4<br/>tylko kaseta 2"]
   end
   Z{{"Złącze krawędziowe<br/>98 styków"}}
   subgraph P["Stała płytka w telewizorze"]
-    U4["Kontroler USB4"]
     SW["Przełącznik DisplayPort"]
     SK["Skaler obrazu"]
     AU["Dźwięk"]
@@ -26,9 +26,8 @@ flowchart LR
   end
   CPU --- Z
   ID --- Z
-  Z -- "DisplayPort albo USB4" --- U4
-  U4 -- "obraz" --> SW --> SK
-  U4 --- EG["Port USB4 eGPU"]
+  CPU --- EG
+  Z -- "DisplayPort" --> SW --> SK
   Z -- "USB 3.2 i 2.0" --- HUB
   Z -- "2x PCIe x1" --- NET
   Z -- "sygnały" --- MCU
@@ -38,7 +37,7 @@ flowchart LR
   SK --> EK["Ekran MiniLED"]
   SK --> AU
   AU --- GL["Głośniki, 2x jack 3,5 mm, wyjście optyczne"]
-  HUB --- UB["1x USB-C, 1x USB-A, tuner, Bluetooth"]
+  HUB --- UB["2x USB-C, 1x USB-A, tuner, Bluetooth"]
   NET --- LAN["Gniazdo Ethernet, antena Wi-Fi"]
   MCU --- PI["Pilot, przyciski, włącznik, ambient light"]
 ```
@@ -46,7 +45,7 @@ flowchart LR
 HDMI, DP i USB-C DP nie przechodzą przez kasetę, dlatego mają działać bez niej.
 
 - **Obraz:** skaler wybiera HDMI, DisplayPort, USB-C DP albo kasetę i wysyła obraz na ekran. Gniazdo DisplayPort idzie prosto do skalera. USB-C DP i kaseta dzielą drugie wejście DisplayPort skalera przez przełącznik.
-- **Port USB4 eGPU:** działa z kasetą, która ma USB4, np. z kasetą 2. Kontroler na stałej płytce dzieli wtedy sygnał z kasety na obraz dla skalera i na port dla zewnętrznej karty graficznej.
+- **Port eGPU:** jest na samej kasecie 2 i idzie prosto z jej płyty. Nie przechodzi przez złącze ani przez stałą płytkę, więc telewizor nie potrzebuje kontrolera USB4.
 - **Dźwięk:** idzie razem z obrazem do skalera, a z niego do głośników, jacka, wyjścia optycznego i soundbara na HDMI eARC.
 - **Pilot:** łączy się ze sterownikiem na stałej płytce, a nie z komputerem. Dzięki temu może włączyć telewizor z czuwania. Komputer widzi go jako klawiaturę i mysz USB, także w UEFI.
 
@@ -59,13 +58,13 @@ Złącze ma [98 styków, tak jak PCIe x8](https://www.mouser.com/datasheet/3/85/
 | 24 V | 6 | Zasilanie kasety |
 | 5 V w czuwaniu | 2 | Odczyt typu kasety i budzenie |
 | Masa | 33 | Powrót prądu i ekran między sygnałami |
-| DisplayPort | 11 | Obraz i dźwięk do skalera albo USB4 dla eGPU |
+| DisplayPort | 11 | Obraz i dźwięk do skalera |
 | USB 3.2 Gen 1 | 4 | Porty USB, 5 Gb/s |
 | USB 2.0 | 4 | Jedna para dla portów, druga dla tunera, sterownika i Bluetooth |
 | PCIe | 16 | Jedna linia dla Ethernetu, druga dla Wi-Fi |
-| Sterowanie | 13 | Wykrycie kasety, włączanie, uśpienie, menu startowe, tryb USB4, serwis |
+| Sterowanie | 12 | Wykrycie kasety, włączanie, uśpienie, menu startowe, serwis |
 | Puste obok 24 V | 4 | Odstęp od innych styków |
-| Rezerwa | 5 | Na przyszłe kasety |
+| Rezerwa | 6 | Na przyszłe kasety |
 
 Obraz w 10 bitach mieści się w DisplayPort HBR2, który [przenosi 17,28 Gb/s](https://en.wikipedia.org/wiki/DP_1.4). Dla 4K 60 Hz potrzeba 15,68 Gb/s. Dla 3440 x 1440 i 100 Hz szacunek to ok. 16 Gb/s. Ten sam układ ma więc wystarczyć dla 34", 55" i 65" przy 60 Hz w 4K.
 
@@ -73,24 +72,28 @@ Obraz w 10 bitach mieści się w DisplayPort HBR2, który [przenosi 17,28 Gb/s](
 
 ## Zewnętrzna karta graficzna (eGPU)
 
-![Panel portów telewizora i dok eGPU. Dane idą przewodem USB-C z portu USB4 eGPU do doku, a obraz wraca przewodem DisplayPort](../obrazy/port-egpu-tv.png)
+```mermaid
+flowchart LR
+  K["Kaseta 2<br/>port eGPU (USB4)"] <-- "1. dane, USB-C" --> D["Dok eGPU<br/>własny zasilacz"]
+  D -- "2. obraz, DP lub HDMI" --> T["Telewizor<br/>DP, HDMI lub USB-C DP"]
+```
 
 Dok eGPU podłącza się dwoma przewodami. Obraz wraca osobnym przewodem, więc gotowe klatki nie zajmują łącza USB4.
 
-1. Port „USB4 eGPU” w telewizorze łączy się z dokiem przewodem USB-C 40 Gb/s. Tędy idą dane.
+1. Port „eGPU” na kasecie 2 łączy się z dokiem przewodem USB-C 40 Gb/s. Tędy idą dane.
 2. Wyjście karty w doku łączy się z wejściem DisplayPort, HDMI albo USB-C DP w telewizorze. Tędy wraca obraz.
 
 Ma do tego pasować skrzynka eGPU z projektu [MSIG PC-PHONE 01 7"](https://github.com/MSIG10/MSIG-PC-PHONE-01-7). Ma własny zasilacz, więc telewizor jej nie zasila.
 
-| Kaseta | Port „USB4 eGPU” |
+| Kaseta | Port „eGPU” na kasecie |
 | --- | --- |
-| Kaseta 1, Intel N100 | Nieaktywny, bo procesor nie ma USB4 |
+| Kaseta 1, Intel N100 | Brak portu, bo procesor nie ma USB4 |
 | Kaseta 2, Ryzen 5 7640U | Dane do eGPU, do 40 Gb/s |
-| Bez kasety | Nie działa |
 
-- **Tryb USB4:** sterownik odczytuje z pamięci kasety, czy obsługuje USB4, i przed podaniem 24 V zwiera styk B42 USB4\_EN# do masy. Kaseta wysyła wtedy USB4 na czterech parach DisplayPort. Opis jest w [standardzie kasety](../standard-kasety/README.md).
-- **Kontroler:** kandydatem jest [Intel JHL8440](https://www.intel.com/content/www/us/en/products/sku/189982/intel-jhl8440-thunderbolt-4-controller/specifications.html), 10,7 x 10,7 mm. Dzieli sygnał z kasety na obraz dla skalera i port eGPU.
-- **Gdy USB4 nie ruszy:** po 60 s kaseta ma uruchomić się ponownie w zwykłym trybie DisplayPort.
+- **Droga sygnału:** ok. 10 cm płyty kasety, od procesora do gniazda na jej wolnym końcu. Przy gnieździe jest miejsce na układ wzmacniający sygnał.
+- **Mniej części:** nie jest potrzebny kontroler USB4 w telewizorze i w stacji ani przełączanie trybów na złączu kasety.
+- **Opóźnienie:** zysk będzie mały, bo najwięcej zależy od USB4 i doku. Krótsza droga ma przede wszystkim poprawić jakość sygnału.
+- **Wymiary i położenie portu:** są w [standardzie kasety](../standard-kasety/README.md#opcjonalny-port-usb4-na-kasecie).
 
 Nikt jeszcze nie zbudował ani nie zmierzył tego połączenia.
 
@@ -197,7 +200,7 @@ Styk 1 jest najbliżej krótszej części złącza. Między stykami 11 i 12 jest
 | 39 | CLKREQ1# | ID\_INT# |
 | 40 | CLKREQ2# | CASS\_PGOOD |
 | 41 | GND | GND |
-| 42 | PWR\_BTN# | USB4\_EN# |
+| 42 | PWR\_BTN# | rezerwa |
 | 43 | SLP\_S3# | rezerwa |
 | 44 | SLP\_S5# | rezerwa |
 | 45 | BOOT\_MENU# | rezerwa |
@@ -205,8 +208,6 @@ Styk 1 jest najbliżej krótszej części złącza. Między stykami 11 i 12 jest
 | 47 | UART\_RX | rezerwa |
 | 48 | GND | GND |
 | 49 | GND | PRSNT2# |
-
-Styk B42 (USB4\_EN#) włącza [opcjonalny tryb USB4](../standard-kasety/README.md#opcjonalny-tryb-usb4) dla eGPU. Używa go telewizor i stacja mini PC.
 
 - **PRSNT1# i PRSNT2#:** wykrycie, że kaseta jest wsunięta do końca.
 - **PCIE1:** Ethernet. **PCIE2:** moduł Wi-Fi.
@@ -237,6 +238,6 @@ To projekt koncepcyjny. Przed zamówieniem płytek elektronik musi narysować pe
 - **Ładowanie laptopa przez USB-C „DP”:** zdecydowane, że go nie będzie. Port służy tylko do obrazu.
 - **Zasilacz:** kandydatem w 34" jest [Mean Well UHP-350-24](https://www.simpex.ch/wp-content/uploads/2024/01/UHP-350-spec.pdf), 220 x 62 x 31 mm, a w 55" i 65" [UHP-500-24](https://docs.rs-online.com/9680/0900766b816438df.pdf), 232 x 81 x 31 mm. Oba są z tej samej serii i leżą na aluminiowej ramie, bo producent wymaga montażu na płycie aluminiowej. Podłączenie 230 V, uziemienie i temperaturę musi sprawdzić uprawniony elektronik.
 - **Skaler:** musi obsłużyć 3440 x 1440, dwa HDMI, w tym jedno z eARC, dwa wejścia DisplayPort 1.4 i strefy MiniLED. Konkretny układ nie jest wybrany. Dla kandydata RTD2718Q liczba wejść nie jest publicznie potwierdzona.
-- **Sygnał USB4:** przejście przez złącze kasety i ok. 10 cm płytki nie jest zasymulowane ani zmierzone. Przy 40 Gb/s każda para niesie 20 Gb/s. Najpierw potrzebna jest symulacja i płytka próbna. Obraz w UEFI w trybie USB4 też wymaga sprawdzenia.
+- **Sygnał USB4:** ok. 10 cm płyty kasety nie jest zasymulowane ani zmierzone. Przy 40 Gb/s każda para niesie 20 Gb/s. Najpierw potrzebna jest symulacja i płytka próbna.
 - **Dekodowanie E-AC-3 na wyjście optyczne:** robi to komputer w kasecie, więc bez kasety optyczne przeniesie tylko format wspierany przez źródło HDMI.
 - **Krótsze styki wykrywania:** trzeba je zaprojektować na krawędzi płyty kasety i sprawdzić na próbce.

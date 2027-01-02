@@ -1,12 +1,12 @@
 # Otwarty standard kasety MSIG PC-TV
 
-Wersja robocza 0.2 z 31 grudnia 2026.
+Wersja robocza 0.4 z 2 stycznia 2027.
 
-Ten standard opisuje, jak zbudować kasetę, czyli wymienny komputer, który pasuje do telewizorów MSIG PC-TV 34", 55" i 65". Ma działać też ze [stacją](../stacja-mini-pc/README.md), w której kaseta staje się mini PC. To wersja robocza 0.2: projekt jest konceptem i nie ma jeszcze prototypu.
+Ten standard opisuje, jak zbudować kasetę, czyli wymienny komputer, który pasuje do telewizorów MSIG PC-TV 34", 55" i 65". Ma działać też ze [stacją](../stacja-mini-pc/README.md), w której kaseta staje się mini PC. To wersja robocza 0.4: projekt jest konceptem i nie ma jeszcze prototypu.
 
 ## Stan i zasady
 
-Wersja 0.2 nadaje się do projektowania i dyskusji, ale nie do zamawiania płytek. Żadna wartość nie została zmierzona na gotowym urządzeniu.
+Wersja 0.4 nadaje się do projektowania i dyskusji, ale nie do zamawiania płytek. Żadna wartość nie została zmierzona na gotowym urządzeniu.
 
 - **Musi:** bez tego kaseta nie jest zgodna.
 - **Powinna:** zalecenie, od którego można odejść z ważnego powodu.
@@ -20,7 +20,7 @@ Kaseta zawiera procesor, RAM, dysk i UEFI. Porty, skaler obrazu, dźwięk, sieć
 
 Kaseta to płaska nakładka na tył telewizora. Wsuwa się ją w lewo, patrząc od tyłu, i przykręca dwiema śrubami M3.
 
-![Obie kasety od zewnątrz: złota krawędź między dwoma wypustami blokady, po drugiej stronie zaczep z dwoma otworami na śruby](../obrazy/kasety.png)
+![Obie kasety od zewnątrz: złota krawędź między dwoma wypustami blokady, po drugiej stronie zaczep na palce, a w kasecie 2 także port eGPU](../obrazy/kasety.png)
 
 *Widok z modelu 3D, od tyłu telewizora. Styki 1 są na dole. Modele: [kaseta 1](../model-3d/kaseta-1.step) i [kaseta 2](../model-3d/kaseta-2.step).*
 
@@ -28,15 +28,15 @@ X liczy się od końca złącza w głąb kasety, Y w górę od osi złącza, a Z
 
 | Element | Wymiar | Wymóg |
 | --- | --- | --- |
-| Korpus | X od 12 do 172 mm, Y ±60 mm | Musi się w nim mieścić |
+| Korpus | X od 12 do 132 mm, Y ±55 mm | Musi się w nim mieścić |
 | Wysokość z podkładkami | Z do 29 mm | Musi. Wnęka w modelu 34" ma 30,5 mm |
 | Podkładki pod tacą | 1 mm | Powinna mieć. Zostawiają szczelinę na powietrze |
-| Płyta główna | 152 x 110 mm, grubość 1,6 mm | Obrys może być mniejszy, grubość jest stała |
+| Płyta główna | 112 x 105 mm, grubość 1,6 mm | Obrys może być mniejszy, grubość jest stała |
 | Dwa wypusty blokady na płycie | Y od 34 do 50 mm po obu stronach osi, do X = −13 mm | Musi. Bez miedzi, wystają 13 mm przed złotą krawędź |
 | Środek grubości płyty | Z = 6,8 mm | Musi |
-| Zaczep na palce | X od 172 do 194 mm, Y ±36 mm | Musi się w nim mieścić |
-| Otwory do telewizora | 2 x Ø 3,4 mm, X = 182 mm, Y = ±18 mm | Musi. Śruby M3 x 10 |
-| Otwory płyty w tacy | 4 x Ø 3,2 mm, X = 21 i 163 mm, Y = ±50 mm | Powinna. Śruby M2,5 x 10 |
+| Zaczep na palce | X od 132 do 154 mm, Y ±36 mm | Musi się w nim mieścić |
+| Otwory do telewizora | 2 x Ø 3,4 mm, X = 142 mm, Y = ±18 mm | Musi. Śruby M3 x 10 |
+| Otwory płyty w tacy | 4 x Ø 3,2 mm, X = 21 i 123 mm, Y = ±47 mm | Powinna. Śruby M2,5 x 10 |
 | Masa z płytą, RAM i dyskiem | do 0,6 kg | Powinna |
 
 - **Naprawa:** kaseta musi dać się rozebrać śrubami, bez kleju i zatrzasków jednorazowych. RAM i dysk powinny być wymienne.
@@ -122,7 +122,7 @@ TX i RX są nazwane od strony kasety.
 | 39 | CLKREQ1# | ID\_INT# |
 | 40 | CLKREQ2# | CASS\_PGOOD |
 | 41 | GND | GND |
-| 42 | PWR\_BTN# | USB4\_EN# |
+| 42 | PWR\_BTN# | rezerwa |
 | 43 | SLP\_S3# | rezerwa |
 | 44 | SLP\_S5# | rezerwa |
 | 45 | BOOT\_MENU# | rezerwa |
@@ -156,7 +156,6 @@ Najprostsza zgodna kaseta potrzebuje zasilania, pamięci ID, DisplayPort, jednej
 | SLP\_S3# | kaseta → TV | Może | Stan niski: system jest uśpiony |
 | BOOT\_MENU# | TV → kaseta | Powinna | Stan niski przy starcie otwiera menu startowe |
 | UART\_TX, UART\_RX | nazwy od strony kasety | Może | Konsola serwisowa, 115200 b/s |
-| USB4\_EN# | stacja → kaseta | Musi, jeśli kaseta ma USB4 | Stan niski przy starcie włącza tryb USB4. Używa go stacja i telewizor |
 
 - **Poziomy:** sterowanie, I2C i UART używają 3,3 V. Sygnały z # to otwarty dren, aktywny w stanie niskim, z rezystorem podciągającym po stronie odbiornika. Rezystory I2C są w telewizorze.
 - **Kondensatory szeregowe:** są po stronie nadajnika. Kaseta ma je na DisplayPort, USB3\_TX i PCIE\_TX.
@@ -199,45 +198,18 @@ Puste gniazdo jest bez napięcia. Telewizor podaje 24 V dopiero po wykryciu kase
 - **Uśpienie:** kaseta musi znosić brak 24 V w czuwaniu. Usypianie z zawartością RAM wymaga włączonego zasilacza, więc nie spełni limitu czuwania 0,5 W. Zalecana jest hibernacja na dysk.
 - **Zegar:** kaseta powinna mieć własną baterię zegara.
 
-## Opcjonalny tryb USB4
+## Opcjonalny port USB4 na kasecie
 
-> ⚠️ Tego trybu nikt jeszcze nie symulował ani nie mierzył. To propozycja, a nie potwierdzona funkcja.
+Kaseta z USB4 może mieć własny port USB-C dla zewnętrznej karty graficznej (eGPU). Sygnał idzie prosto z płyty kasety, a nie przez złącze. Telewizor i stacja nie mają więc kontrolera USB4 ani osobnego portu eGPU, a port ma działać tak samo w obu urządzeniach.
 
-Kaseta z USB4 ma przesyłać przez złącze sygnał dla zewnętrznej karty graficznej (eGPU). Decyduje o tym pamięć ID, a nie lista modeli, więc ta sama stacja i ten sam telewizor mają obsłużyć obecne i przyszłe kasety zgodne ze standardem.
+> ⚠️ Tego portu nikt jeszcze nie symulował ani nie mierzył. To propozycja, a nie potwierdzona funkcja.
 
-| Kaseta | Tryb złącza | Port eGPU |
-| --- | --- | --- |
-| Bez USB4, np. Intel N100 | DisplayPort | Nieaktywny, reszta portów działa |
-| Z USB4, np. [Ryzen 5 7640U](https://www.notebookcheck.net/AMD-Ryzen-5-PRO-7640U-Processor-Benchmarks-and-Specs.725654.0.html) | USB4 | Aktywny |
-
-W tym rozdziale „stacja” oznacza też telewizor z portem „USB4 eGPU”. W telewizorze kontroler USB4 przekazuje obraz z kasety do skalera.
-
-W trybie USB4 cztery pary DisplayPort zmieniają znaczenie. Pozostałe styki działają bez zmian.
-
-| Styki | DisplayPort | USB4 | Kierunek w USB4 |
-| --- | --- | --- | --- |
-| A16, A17 | DP\_L2 | USB4\_TX0 | kaseta → stacja |
-| B16, B17 | DP\_L3 | USB4\_RX0 | stacja → kaseta |
-| B13, B14 | DP\_L1 | USB4\_TX1 | kaseta → stacja |
-| A13, A14 | DP\_L0 | USB4\_RX1 | stacja → kaseta |
-| A19, A20 | DP\_AUX+, DP\_AUX− | SBU1, SBU2 | dwukierunkowe |
-| B19 | DP\_HPD | nieużywany |  |
-
-Podział ma odpowiadać parom w porcie USB-C, żeby kaseta mogła użyć wyjścia USB-C procesora bez dodatkowego przełącznika. Elektronik musi to potwierdzić w dokumentacji procesora.
-
-**Wybór trybu**
-
-1. Stacja czyta pamięć ID przed podaniem 24 V.
-2. Gdy bit funkcji 7 ma wartość 1, stacja zwiera USB4\_EN# do masy, a potem podaje 24 V. W przeciwnym razie zostawia styk wolny.
-3. Kaseta odczytuje USB4\_EN# raz, zanim ustawi CASS\_PGOOD. Stan wysoki oznacza DisplayPort.
-4. Jeśli połączenie USB4 nie powstanie w ciągu 60 s od startu, stacja wyłącza kasetę i uruchamia ją w trybie DisplayPort.
-
-- **Bez zmiany w czasie pracy:** nowy tryb wymaga ponownego włączenia kasety. Samo eGPU można podłączyć później.
-- **Obraz ze stacji:** w trybie USB4 sygnał dla zwykłych wyjść DisplayPort i HDMI idzie wewnątrz USB4. Stacja musi go wydzielić swoim kontrolerem, np. [Intel JHL8440](https://www.intel.com/content/www/us/en/products/sku/189982/intel-jhl8440-thunderbolt-4-controller/specifications.html).
-- **Ustawienia UEFI:** obraz może pojawić się dopiero po starcie systemu. Stacja powinna więc uruchamiać DisplayPort, gdy użytkownik przytrzyma przycisk menu startowego.
-- **Zasilanie:** eGPU ma własny zasilacz. Port eGPU nie może pobierać prądu z 24 V kasety.
-- **Port nieaktywny:** stacja nie podaje na nim napięcia.
-- **USB4\_EN#:** rezystor podciągający do 3,3 V jest w kasecie. Kaseta bez USB4 zostawia styk niepodłączony.
+- **Miejsce:** na wolnym końcu kasety, po przeciwnej stronie niż złącze. Środek gniazda jest w punkcie X = 132, Y = +36,5, Z = 9,2 mm.
+- **Wolna przestrzeń:** telewizor i stacja muszą zostawić przed portem miejsce 13 x 7 mm na długości co najmniej 55 mm, na wtyczkę i zgięcie przewodu.
+- **Obraz:** wraca z karty graficznej osobnym przewodem do telewizora albo monitora. Złącze kasety cały czas pracuje w trybie DisplayPort.
+- **Zasilanie:** eGPU ma własny zasilacz. Prąd, który port oddaje na zewnątrz, wlicza się do klasy mocy kasety.
+- **Mocowanie:** kaseta musi być przykręcona obiema śrubami M3, żeby pociągnięcie za przewód nie ruszyło złącza.
+- **Kaseta bez USB4:** ma w tym miejscu gładką ściankę.
 
 ## Limity mocy i ciepła
 
@@ -249,16 +221,16 @@ Są dwie klasy: 15 W i 45 W. Klasa oznacza najwyższy pobór z 24 V, także chwi
 | Prąd przy 24 V | 0,63 A | 1,88 A |
 | Prąd na styk | 0,10 A | 0,31 A |
 | Próg odcięcia w telewizorze | 0,8 A | 2,3 A |
-| Przykład | Intel N100, bez wentylatora | Ryzen 5 7640U, wentylator |
+| Przykład | Intel N100, bez wentylatora | Ryzen 5 7640U, chłodzenie półpasywne |
 
-- **Moc ciągła:** autor podaje ją w pamięci ID. Zależy od chłodzenia, a nie od złącza. Dla pasywnej kasety 1 przyjęto ok. 9 W. Trzeba to potwierdzić pomiarem.
+- **Moc ciągła:** autor podaje ją w pamięci ID. Zależy od chłodzenia, a nie od złącza. Dla pasywnej kasety 1 szacunek to ok. 9 W, przy ok. 90 °C na procesorze. Trzeba to potwierdzić pomiarem.
 - **Limit w UEFI:** kaseta musi ograniczać moc procesora tak, żeby z RAM i dyskiem nie przekroczyć klasy.
 - **Przepływ powietrza:** z dołu do góry. Wylot nie może być skierowany na telewizor. Otwory telewizora nie są częścią chłodzenia kasety.
 - **Warunki obliczeń:** 25 °C w pokoju. Kaseta powinna też działać bez uszkodzenia przy 35 °C, zwalniając procesor.
 - **Temperatura w dotyku:** metal do 60 °C, tworzywo do 77 °C. Zalecane jest do 48 °C.
-- **Przegrzanie:** kaseta musi sama zwolnić, a potem się wyłączyć.
+- **Przegrzanie:** kaseta musi sama zwolnić, a potem się wyłączyć. Wentylator, który stoi w spoczynku, musi ruszyć, zanim metal dostępny z zewnątrz osiągnie 60 °C. Propozycja to start przy 55 °C.
 
-Te limity dotyku odpowiadają krótkiemu dotknięciu, od 1 do 10 s, a 48 °C dłuższemu niż minuta. Pochodzą z [opracowania UL z 2010 r.](https://japan.ul.com/wp-content/uploads/sites/27/2014/06/1_techbrief_touchtemp.pdf), więc trzeba je porównać z aktualną normą IEC 62368-1. Radiator kasety 1 ma według szacunku ok. 48–52 °C przy 9 W, czyli jest na granicy zalecenia albo ponad nią.
+Te limity dotyku odpowiadają krótkiemu dotknięciu, od 1 do 10 s, a 48 °C dłuższemu niż minuta. Pochodzą z [opracowania UL z 2010 r.](https://japan.ul.com/wp-content/uploads/sites/27/2014/06/1_techbrief_touchtemp.pdf), więc trzeba je porównać z aktualną normą IEC 62368-1. Radiator kasety 1 ma według szacunku ok. 51 °C w 55" i 65" oraz ok. 55 °C w 34". To więcej niż zalecane 48 °C, ale mniej niż limit 60 °C.
 
 ## Wykrywanie typu kasety
 
@@ -272,7 +244,7 @@ Pamięć jest zasilana z 5 V czuwania przez stabilizator 3,3 V na płycie kasety
 | 0x04 | 1 | Wersja główna standardu |
 | 0x05 | 1 | Wersja poboczna standardu |
 | 0x06 | 1 | Klasa mocy: 1 = 15 W, 2 = 45 W |
-| 0x07 | 1 | Chłodzenie: 0 = pasywne, 1 = wentylator |
+| 0x07 | 1 | Chłodzenie: 0 = pasywne, 1 = wentylator, 2 = półpasywne |
 | 0x08 | 2 | Najwyższy pobór, w 0,1 W |
 | 0x0A | 2 | Moc ciągła, w 0,1 W |
 | 0x0C | 2 | Funkcje, po jednym bicie |
@@ -280,7 +252,7 @@ Pamięć jest zasilana z 5 V czuwania przez stabilizator 3,3 V na płycie kasety
 | 0x0F | 1 | Liczba linii DisplayPort |
 | 0x10 | 2 | Najdłuższy czas do CASS\_PGOOD, w ms |
 | 0x12 | 1 | Wysokość kasety, w mm |
-| 0x13 | 1 | Prędkość USB4: 0 = brak, 1 = 20 Gb/s, 2 = 40 Gb/s |
+| 0x13 | 1 | Prędkość portu USB4 na kasecie: 0 = brak, 1 = 20 Gb/s, 2 = 40 Gb/s |
 | 0x14 | 12 | Rezerwa, zera |
 | 0x20 | 16 | Producent, tekst UTF-8 |
 | 0x30 | 24 | Model, tekst UTF-8 |
@@ -289,18 +261,18 @@ Pamięć jest zasilana z 5 V czuwania przez stabilizator 3,3 V na płycie kasety
 | 0x7E | 2 | Suma CRC-16 bajtów 0x00–0x7D |
 | 0x80 | 128 | Do użytku producenta, telewizor tego nie czyta |
 
-- **Bity funkcji:** 0 DisplayPort, 1 USB3, 2 USB2\_A, 3 USB2\_B, 4 PCIE1, 5 PCIE2, 6 UART. Bit 7 to USB4. Bity 8–15 są zarezerwowane i mają wartość 0.
+- **Bity funkcji:** 0 DisplayPort, 1 USB3, 2 USB2\_A, 3 USB2\_B, 4 PCIE1, 5 PCIE2, 6 UART. Bit 7 oznacza własny port USB4 na kasecie i jest tylko informacją. Bity 8–15 są zarezerwowane i mają wartość 0.
 - **Suma kontrolna:** CRC-16/CCITT-FALSE, wielomian 0x1021, wartość początkowa 0xFFFF. Dla tekstu „123456789” wynik to 0x29B1.
 - **Zła pamięć:** gdy znacznik, suma, wersja lub klasa się nie zgadza, telewizor nie podaje 24 V i pokazuje komunikat.
 
-Przykład dla kasety 1: klasa 1, 15 W, 9 W pracy ciągłej, wysokość 25 mm. Pominięte bajty to zera.
+Przykład dla kasety 1: klasa 1, 15 W, 9 W pracy ciągłej, wysokość 29 mm. Pominięte bajty to zera.
 
 ```
-00: 4D 50 54 56 00 02 01 00 96 00 5A 00 7F 00 14 04
-10: E8 03 19 00 00 00 00 00 00 00 00 00 00 00 00 00
+00: 4D 50 54 56 00 04 01 00 96 00 5A 00 7F 00 14 04
+10: E8 03 1D 00 00 00 00 00 00 00 00 00 00 00 00 00
 20: 4D 53 49 47 00 00 00 00 00 00 00 00 00 00 00 00
 30: 4B 61 73 65 74 61 20 31 00 00 00 00 00 00 00 00
-70: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 C4 D9
+70: 00 00 00 00 00 00 00 00 00 00 00 00 00 00 36 1F
 ```
 
 ## Wersjonowanie
@@ -324,6 +296,8 @@ Wersja ma dwie liczby, np. 1.2. Pierwsza zmienia się, gdy stare kasety przestaj
 | 0.1 | 31 grudnia 2026 | Pierwszy opis roboczy |
 | 0.2 | 31 grudnia 2026 | Opcjonalny tryb USB4: styk B42, bit funkcji 7 i bajt 0x13 |
 | 0.2 | 1 stycznia 2027 | Poprawka opisu: z trybu USB4 korzysta też telewizor. Wymagania dla kaset bez zmian |
+| 0.3 | 2 stycznia 2027 | Mniejsza kaseta: korpus 120 x 110 mm zamiast 160 x 120 mm, nowe położenie śrub i zaczepu. Chłodzenie półpasywne jako wartość 2 w bajcie 0x07. Kasety 0.2 nie pasują |
+| 0.4 | 2 stycznia 2027 | Port USB4 na samej kasecie. Znika tryb USB4 na złączu, a styk B42 wraca do rezerwy. Wymiary bez zmian, doszło miejsce na port |
 
 ## Lista kontrolna zgodności
 
@@ -349,12 +323,11 @@ Największe ryzyko to pomylenie kasety ze zwykłą kartą PCIe, bo złącza maj�
 | Sprawa | Stan | Jak sprawdzić |
 | --- | --- | --- |
 | Karta PCIe w telewizorze | Otwarte. Karta PCIe może zewrzeć oba styki PRSNT. Bez pamięci ID nie dostanie 24 V, ale dostanie 5 V na stykach 3,3 V | Dodatkowe zabezpieczenie 5 V albo inne gniazdo |
-| Blokada kasety w komputerze | Zaprojektowana, bez próby. Szacowany zapas wytrzymałości to 2,5 przy łącznym nacisku 150 N | Płytka próbna bez elektroniki w kilku płytach głównych bez zasilania |
+| Blokada kasety w komputerze | Zaprojektowana, bez próby. Szacowany zapas wytrzymałości to 2,7 przy łącznym nacisku 150 N | Płytka próbna bez elektroniki w kilku płytach głównych bez zasilania |
 | Krawędź w modelu 3D | Model ma te same wymiary co standard, ale nie był porównany z prawdziwym gniazdem | Wydruk próbny i rysunek wybranego gniazda |
 | Głębokość wsunięcia | Założona z modelu | Pomiar z prawdziwym gniazdem |
 | Jakość DisplayPort, USB 3.2 i PCIe | Brak symulacji i pomiaru | Elektronik, płytka próbna |
-| USB4 na złączu krawędziowym | Brak symulacji i pomiaru. Przy 40 Gb/s każda para niesie 20 Gb/s, więc może być potrzebne szybsze gniazdo i układ regenerujący sygnał | Symulacja, potem płytka próbna, najpierw przy 20 Gb/s |
-| Przełączanie DisplayPort i USB4 | Nieznane: przypisanie par w procesorze, kondensatory na parach zmieniających kierunek i na AUX, który jako SBU musi przenosić napięcie stałe, oraz obsługa w UEFI | Dokumentacja AMD i kontrolera stacji, płytka próbna |
+| Port USB4 na kasecie | Brak symulacji i pomiaru. Od procesora do portu jest ok. 10 cm płyty, dlatego założony jest układ wzmacniający sygnał przy gnieździe | Symulacja, płytka próbna, a potem próba z prawdziwym eGPU |
 | Czasy, progi prądu, pojemności | Propozycje bez obliczeń szczegółowych | Schemat elektryczny i próba na stole |
 | Odcięcie 24 V przy wyjęciu | Zależy od szybkości ręki i układu | Próba z oscyloskopem |
 | Temperatury | Szacunek ręczny | Pomiar w obudowie telewizora |

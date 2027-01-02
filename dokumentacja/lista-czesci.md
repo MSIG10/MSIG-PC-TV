@@ -1,6 +1,6 @@
 # Lista części i ceny
 
-Stan na 1 stycznia 2027.
+Stan na 2 stycznia 2027.
 
 > ⚠️ To koncept bez prototypu. Ceny odczytano 30 i 31 grudnia 2026. To orientacyjne ceny pojedynczych sztuk.
 
@@ -24,7 +24,6 @@ To ceny pojedynczych sztuk, a nie koszt produkcji. Własna płyta kasety w serii
 | Skaler | Kandydat: Realtek RTD2718Q, [HDMI 2.0 i DP 1.4](https://www.gcct.co.kr/theme/gcct/02/product02.php) | Zapytanie do dystrybutora |
 | Gniazdo DisplayPort | Kandydat: Molex 47272-0001, kątowe, 20 styków. Wymiary trzeba porównać z rysunkiem producenta | Jeszcze niesprawdzona |
 | Przełącznik DisplayPort 2:1 | Kandydat: TI HD3SS214, DP 1.4. Wybiera USB-C DP albo kasetę | Jeszcze niesprawdzona |
-| Kontroler USB4 dla eGPU | Kandydat: Intel JHL8440, 40 Gb/s. Dzieli sygnał z kasety na obraz dla skalera i port eGPU. Może być potrzebny też układ wzmacniający sygnał | 13,62 USD, cena katalogowa producenta |
 | eARC | [Lattice SiI9438](https://www.latticesemi.com/en/Products/ASSPs/HDMI21eARC), jeśli skaler nie ma eARC | Zapytanie do dystrybutora |
 | Zasilacz | 34": [Mean Well UHP-350-24](https://www.buerklin.com/en/p/mean-well/built-in-power-supplies/uhp-350-24/62C2072/). 55" i 65": [Mean Well UHP-500-24](https://onninen.pl/en/product/MEAN-WELL-Switching-power-supply-500W-24V-20-9A-UHP-500-24-UHP-500-24-526304). Oba 24 V, bez wentylatora | ok. 224 zł (34") / ok. 440 zł brutto (55", 65") |
 | Tuner | [Hauppauge WinTV-soloHD](https://www.kaufland.pl/product/310614338/), DVB-T2/C na USB, do prototypu | ok. 346 zł |
@@ -83,6 +82,10 @@ Płyta jest tu zawyżona, bo cena obejmuje cały komputer przemysłowy z obudow�
 | SSD NVMe 500 GB | [Kingston NV3](https://cheapestssd.com/), 89,99 USD | ok. 373 zł |
 
 RAM kosztuje prawie tyle co płyta z procesorem. Jeden moduł 8 GB obniżyłby cenę o ok. 690 zł, ale zintegrowana grafika mocno zależy od pamięci dwukanałowej, więc do gier zostają dwa.
+
+**Niewycenione:** aluminiowy radiator, osłona w plaster miodu i wentylator 60 x 10 mm na 5 V, który musi dać się całkowicie zatrzymać. Mniejsza kaseta (120 x 110 mm) potrzebuje płyty głównej o ok. 30% mniejszej niż poprzednio. Oszczędności w złotówkach jeszcze nie policzono.
+
+**Port eGPU na kasecie 2:** gniazdo USB-C, sterownik zasilania portu i układ wzmacniający sygnał USB4. Kandydaci: [Parade PS8830](https://www.paradetech.com/products/ps8830/) albo [Kandou KB8001](https://www.kandou.com/wp-content/uploads/2023/11/KA-000246-PB-5-KB8001-Product-Brief-1.pdf). Ceny nie są znane. Odpada za to kontroler USB4 w telewizorze i w stacji.
 
 Gotowym odpowiednikiem jest [Minisforum UM760 Slim](https://store.minisforum.com/products/minisforum-um760-slim) za 623 USD. Ma mocniejszy wariant 7640HS, który bierze więcej prądu niż zakładane 45 W na kasetę, jeśli nie ustawi się limitu.
 

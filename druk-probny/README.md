@@ -1,14 +1,14 @@
-# Druk próbny kasety i pilota
+# Druk próbny przycisków i pilota
 
 Pliki STL w milimetrach do sprawdzenia kształtu i przymiarki. Nikt ich jeszcze nie wydrukował.
 
 | Plik | Do czego służy |
 | --- | --- |
-| [taca-kasety.stl](taca-kasety.stl) | Taca wspólna dla obu kaset: obrys, otwory na śruby, zaczep na palce |
-| [pokrywa-kasety-2.stl](pokrywa-kasety-2.stl) | Pokrywa kasety 2 z kratką wentylatora |
+| [obudowa-przyciskow.stl](obudowa-przyciskow.stl) | Mała obudowa przycisków z tyłu modeli 55" i 65". W 34" przyciski są w pokrywie serwisowej |
 | [pilot-ksztalt.stl](pilot-ksztalt.stl) | Pełna bryła pilota do sprawdzenia, jak leży w dłoni. Nie ma w niej miejsca na elektronikę |
 
 - **Ustawienie:** części są w położeniu z modelu. Przed drukiem obróć je w programie do cięcia i dodaj podpory, jeśli są potrzebne.
-- **Nie do pracy z prądem:** gotowa taca powinna być z tworzywa trudnopalnego klasy V-0, a zwykły wydruk go nie zastąpi.
+- **Nie do pracy z prądem:** gotowe części obudowy powinny być z tworzywa trudnopalnego klasy V-0, a zwykły wydruk go nie zastąpi.
+- **Tace kaset:** wcześniejsze pliki usunięto, bo nie pasują do kaset 120 x 110 mm. Kształt nowych kaset jest w plikach STEP w katalogu [model-3d](../model-3d/README.md).
 
 Pliki do druku stacji mini PC są w katalogu [stacja-mini-pc](../stacja-mini-pc/README.md).
