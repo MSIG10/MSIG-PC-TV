@@ -131,6 +131,6 @@ Podobne projekty: [MSIG PC-PHONE](https://github.com/MSIG10/MSIG-PC-PHONE-01-7),
 
 ## Licencje
 
-Sprzęt: CERN-OHL-S-2.0. Otwarty standard kasety: CERN-OHL-W-2.0. Dokumentacja i obrazy: CC BY-SA 4.0. Dokładny podział jest w [LICENCJE.md](LICENCJE.md).
+Otwarty dla ludzi, symboliczna opłata dla korporacji. Prywatnie i do 10 urządzeń rocznie za darmo, a większa produkcja i sprzedaż wymagają umowy i opłaty 1% od sprzedaży: msig@tutamail.com. Sprzęt, dokumentacja i obrazy: [Licencja MSIG 1.0](LICENSE). Otwarty standard kasety: CERN-OHL-W-2.0, bez opłat także dla firm. Dokładny podział jest w [LICENCJE.md](LICENCJE.md).
 
 Projekt powstał z pomocą Claude (Anthropic). Nazwy producentów i układów należą do ich właścicieli i służą tylko do opisu. Projekt nie jest z nimi powiązany.
