@@ -127,7 +127,7 @@ Obudowę można już wydrukować na próbę, ale płytki elektroniczne trzeba do
 
 Najbardziej przyda się pomoc elektronika, wyniki [taniego testu](dokumentacja/tani-test.md) i zdjęcia próbnych wydruków. Uwagi można zgłaszać w zakładce Issues.
 
-Podobny projekt: [MSIG PC-PHONE](https://github.com/MSIG10/MSIG-PC-PHONE-01-7), telefon, który jest komputerem PC.
+Podobne projekty: [MSIG PC-PHONE](https://github.com/MSIG10/MSIG-PC-PHONE-01-7), telefon, który jest komputerem PC, i [MSIG nanoPC](https://github.com/MSIG10/MSIG-nanoPC), mały komputer w wymiarach Dell Wyse 3040, z wentylatorem albo bez.
 
 ## Licencje
 
